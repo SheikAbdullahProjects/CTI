@@ -1,26 +1,452 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── Dark mode is class-driven (next-themes) ─────────────────────────────── */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Animatable custom property powering the "Most Popular" ring + ripple sweep */
+@property --ring-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes ring-spin {
+  to {
+    --ring-angle: 360deg;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Design tokens ───────────────────────────────────────────────────────── */
+:root {
+  /* Light theme (still "techy": soft ice background, deep ink text) */
+  --bg: #f4f6fc;
+  --bg-elevated: #ffffff;
+  --surface: rgb(255 255 255 / 0.72);
+  --surface-strong: rgb(255 255 255 / 0.92);
+  --border: rgb(12 20 48 / 0.10);
+  --border-strong: rgb(12 20 48 / 0.18);
+  --fg: #0a0f24;
+  --fg-muted: #4e5878;
+  --brand: #2f5cff;
+  --brand-2: #7c3aed;
+  --brand-3: #0891b2;
+  --accent-contrast: #ffffff;
+  --grid-line: rgb(12 20 48 / 0.055);
+  --shadow-color: 220 45% 25%;
+  --noise-opacity: 0.035;
+  --glow-strength: 0.28;
+}
+
+.dark {
+  /* Dark theme — the primary art direction */
+  --bg: #04060e;
+  --bg-elevated: #080b16;
+  --surface: rgb(255 255 255 / 0.045);
+  --surface-strong: rgb(255 255 255 / 0.075);
+  --border: rgb(255 255 255 / 0.10);
+  --border-strong: rgb(255 255 255 / 0.20);
+  --fg: #eaefff;
+  --fg-muted: #98a2c6;
+  --brand: #5b8cff;
+  --brand-2: #a855f7;
+  --brand-3: #22d3ee;
+  --accent-contrast: #04060e;
+  --grid-line: rgb(255 255 255 / 0.045);
+  --shadow-color: 230 70% 3%;
+  --noise-opacity: 0.05;
+  --glow-strength: 0.55;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-brand-3: var(--brand-3);
+  --color-accent-contrast: var(--accent-contrast);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.75rem;
+
+  --animate-marquee: marquee var(--marquee-duration, 42s) linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-blob: blob 22s ease-in-out infinite;
+  --animate-blob-slow: blob 34s ease-in-out infinite reverse;
+  --animate-shimmer: shimmer 2.6s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-spin-slower: spin 34s linear infinite reverse;
+  --animate-dash: dash 3.2s linear infinite;
+  --animate-gradient: gradient-pan 8s ease infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(-50% - var(--marquee-gap, 3rem) / 2), 0, 0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, -1.5%, 0);
+  }
+  50% {
+    transform: translate3d(0, 1.5%, 0);
+  }
+}
+
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(6%, -8%, 0) scale(1.12);
+  }
+  66% {
+    transform: translate3d(-5%, 5%, 0) scale(0.94);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes gradient-pan {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-color: color-mix(in oklab, var(--fg) 22%, transparent) transparent;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--brand) 40%, transparent);
+    color: var(--fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--fg) 18%, transparent);
+    border-radius: 99px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--brand) 55%, transparent);
+    background-clip: content-box;
+  }
+}
+
+/* ── Utilities ───────────────────────────────────────────────────────────── */
+/* NOTE: declare only the standard `backdrop-filter` here — the build's
+   Lightning CSS pass adds the -webkit- alias itself, and hand-writing the
+   prefixed property makes it drop the unprefixed one (breaking Firefox). */
+@utility glass {
+  background-color: var(--surface);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--border);
+}
+
+/* Chrome that must stay legible over bright content (navbar, mobile sheet):
+   tinted with the page background rather than translucent white. */
+@utility nav-glass {
+  background-color: color-mix(in oklab, var(--bg) 84%, transparent);
+  backdrop-filter: blur(20px) saturate(170%);
+  border-bottom: 1px solid var(--border);
+}
+
+@utility panel-glass {
+  background-color: color-mix(in oklab, var(--bg) 92%, transparent);
+  backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid var(--border);
+}
+
+@utility glass-strong {
+  background-color: var(--surface-strong);
+  backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid var(--border);
+}
+
+/* Electric blue → violet gradient text */
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--brand-3) 0%,
+    var(--brand) 38%,
+    var(--brand-2) 78%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility gradient-brand {
+  background-image: linear-gradient(100deg, var(--brand) 0%, var(--brand-2) 100%);
+}
+
+@utility glow-brand {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--brand) 35%, transparent),
+    0 12px 40px -12px color-mix(in oklab, var(--brand) 70%, transparent);
+}
+
+@utility section-pad {
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+}
+
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Subtle technical grid texture */
+@utility bg-grid {
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Film-grain noise overlay */
+@utility bg-noise {
+  position: relative;
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+@utility card-hover {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease,
+    background-color 0.4s ease;
+}
+
+.ring-spin {
+  animation: ring-spin 5s linear infinite;
+}
+
+/* Animated conic border used on the "Most Popular" pricing card */
+@utility popular-ring {
+  background-image: conic-gradient(
+    from var(--ring-angle, 0deg),
+    transparent 0deg,
+    var(--brand) 90deg,
+    var(--brand-2) 150deg,
+    transparent 240deg
+  );
+}
+
+.bg-noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Aurora / gradient blob field */
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: calc(0.55 * var(--glow-strength) + 0.18);
+  will-change: transform;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Underline sweep for nav links */
+.nav-underline {
+  position: relative;
+}
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background-image: linear-gradient(90deg, var(--brand), var(--brand-2));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-underline:hover::after,
+.nav-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Animated gradient border wrapper */
+.gradient-border {
+  position: relative;
+  isolation: isolate;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    140deg,
+    color-mix(in oklab, var(--brand) 70%, transparent),
+    transparent 40%,
+    color-mix(in oklab, var(--brand-2) 60%, transparent)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+/* ── Lenis ───────────────────────────────────────────────────────────────── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .aurora span {
+    filter: blur(60px);
+  }
 }

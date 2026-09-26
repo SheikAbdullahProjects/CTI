@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cloudive Tech Innovation — company website
 
-## Getting Started
+A single-page, high-conversion marketing site for **Cloudive Tech Innovation** (Web & App
+Development, Digital Marketing, AI Automation).
 
-First, run the development server:
+Built with **Next.js 16 (App Router) · TypeScript · Tailwind CSS v4**, animated with
+**Framer Motion + GSAP ScrollTrigger + Lenis**, and themeable dark/light via CSS tokens.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm run typecheck  # tsc --noEmit
+npm run lint       # eslint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set the canonical URL for metadata/sitemap/robots in production:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+NEXT_PUBLIC_SITE_URL=https://cloudivetech.com
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Animation architecture
 
-## Learn More
+| Layer | Used for | Where |
+| --- | --- | --- |
+| **Framer Motion** | Component transitions, staggered reveals, hover states, carousels, modals, counters, the success confetti | every section |
+| **GSAP + ScrollTrigger** | Pinned horizontal process timeline, AI pipeline rail scrub, parallax | `components/sections/process.tsx`, `ai-spotlight.tsx` |
+| **Lenis** | Site-wide inertia scrolling, synced to a single `gsap.ticker` frame loop | `components/providers/smooth-scroll-provider.tsx` |
+| **CSS keyframes** | Composited-only ambient work (blobs, marquee, float, conic ring) — no main-thread cost | `app/globals.css` |
 
-To learn more about Next.js, take a look at the following resources:
+Notes:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Lenis drives **native window scroll**, so ScrollTrigger `pin` + `scrub` work without a
+  scroller proxy. `lenis.on("scroll", ScrollTrigger.update)` keeps them frame-synced.
+- Scroll control outside of React (footer button, chip handlers) goes through the
+  imperative `scrollApi` in `lib/scroll.ts`; inside components use `useScrollApi()`.
+- `prefers-reduced-motion` is honoured three ways: Lenis is not started, GSAP effects are
+  scoped inside `gsap.matchMedia()`, and Framer Motion runs with `reducedMotion="user"`.
+  The process timeline falls back to a vertical, scroll-drawn list.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Design system
 
-## Deploy on Vercel
+Tokens live in `app/globals.css` as CSS variables (`--bg`, `--surface`, `--brand`,
+`--brand-2`, `--brand-3`, …) exposed to Tailwind through `@theme inline`, so
+`bg-bg`, `text-muted`, `border-border` and the brand gradients adapt to both themes.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Custom utilities: `glass`, `glass-strong`, `text-gradient`, `gradient-brand`, `bg-grid`,
+`bg-noise`, `mask-fade-x`, `popular-ring`, `section-pad`, `container-x`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Fonts: **Inter** (UI) + **Space Grotesk** (display) via `next/font`.
+
+## Content
+
+All copy, case studies, pricing, team, testimonials and posts are typed data in
+`lib/content.ts` — edit there rather than in the section components.
+
+Case-study artwork and the AI orb are generated from CSS/SVG (no binary assets), so the
+site renders identically offline and re-themes automatically. Swap in real photography by
+replacing `components/visuals/project-visual.tsx` / the team tiles with `next/image`.
+
+## Contact form
+
+`components/sections/contact.tsx` posts to the route handler in
+`app/api/contact/route.ts`, which validates server-side. The handler currently logs the
+enquiry; wire it to email/CRM (Resend, HubSpot, Slack webhook…) where marked `TODO`.
+
+## SEO
+
+Metadata, Open Graph, Twitter cards, robots directives and JSON-LD
+(`Organization` + `ProfessionalService` + `WebSite`) are declared in `app/layout.tsx`.
+`app/sitemap.ts` and `app/robots.ts` generate the crawler routes.
+
+## Structure
+
+```
+app/                 layout, page, api/contact, sitemap, robots
+components/
+  layout/            navbar, footer, back-to-top, logo
+  providers/         theme, smooth-scroll, motion
+  sections/          hero, logos, services, why-us, process, portfolio,
+                     ai-spotlight, testimonials, pricing, team, insights,
+                     cta-banner, contact
+  ui/                buttons, text, reveal, counter, marquee, stars,
+                     spotlight-card, theme-toggle, social-icons, aurora
+  visuals/           ai-orb, project-visual
+lib/                 content.ts (site data), scroll.ts, utils.ts
+```
