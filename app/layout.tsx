@@ -21,7 +21,7 @@ const display = Space_Grotesk({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://cloudivetech.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.cloudivetechinnovation.in";
 const siteName = "Cloudive Tech Innovation";
 const description =
   "Cloudive Tech Innovation is a product studio building high-conversion web platforms, mobile apps, digital marketing engines and AI automation for growing companies.";
@@ -71,6 +71,9 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   formatDetection: { email: false, address: false, telephone: false },
+  verification: {
+    google: "itloQ9Z-qjmXwgtsEsJ2ZCMFrg-HnutlYvhPZoC-QAo",
+  },
 };
 
 export const viewport: Viewport = {
