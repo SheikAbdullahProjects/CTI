@@ -464,16 +464,28 @@ export const company = {
   name: "Cloudive Tech Innovation",
   email: "cloudivetechinnovation@gmail.com",
   /** Formatted for display. */
-  phoneDisplay: "+91 76398 83346",
+  phoneDisplay: "+91 80720 64677",
   /** E.164, for `tel:` links and schema. */
-  phoneHref: "tel:+917639883346",
-  phoneRaw: "+91-76398-83346",
+  phoneHref: "tel:+918072064677",
+  phoneRaw: "+91-80720-64677",
   /** wa.me needs the number with no plus or spaces. */
-  whatsapp: "https://wa.me/917639883346",
+  whatsapp: "https://wa.me/918072064677",
   location: "Pudukkottai, Tamil Nadu, India",
   locality: "Pudukkottai",
   region: "Tamil Nadu",
   country: "IN",
+  instagram: "https://www.instagram.com/cloudive_tech/",
+  instagramHandle: "@cloudive_tech",
+  linkedin: "https://www.linkedin.com/company/111557931/",
+  linkedinLabel: "Cloudive Tech Innovation",
+  /**
+   * Public profiles, fed to the Organization JSON-LD as `sameAs` and to the
+   * footer icon row. Add a profile here and both stay in sync.
+   */
+  profiles: [
+    { label: "Instagram", href: "https://www.instagram.com/cloudive_tech/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/111557931/" },
+  ],
 };
 
 export type ContactChannel = {
@@ -492,6 +504,8 @@ export const contactChannels: ContactChannel[] = [
   },
   { label: "Phone", value: company.phoneDisplay, href: company.phoneHref },
   { label: "WhatsApp", value: company.phoneDisplay, href: company.whatsapp, external: true },
+  { label: "Instagram", value: company.instagramHandle, href: company.instagram, external: true },
+  { label: "LinkedIn", value: company.linkedinLabel, href: company.linkedin, external: true },
   { label: "Location", value: company.location, href: "#contact" },
 ];
 

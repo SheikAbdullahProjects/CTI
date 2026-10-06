@@ -5,24 +5,33 @@ import { ArrowRight, Check, Clock, Mail, MapPin, MessageSquare, Phone, ShieldChe
 import { useMemo, useState, type FormEvent } from "react";
 import { MagneticButton } from "@/components/ui/buttons";
 import { Reveal, SectionHeading } from "@/components/ui/reveal";
+import { InstagramIcon, LinkedInIcon } from "@/components/ui/social-icons";
 import { company, contactChannels } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 const SERVICE_OPTIONS = ["Web & App Development", "Digital Marketing", "AI Automation", "Not sure yet"];
 const BUDGET_OPTIONS = ["Under ₹25k", "₹25k – ₹75k", "₹75k – ₹2L", "₹2L and above"];
 
-type Values = { name: string; email: string; company: string; message: string };
+type Values = { name: string; email: string; company: string; message: string; website: string };
 type Status = "idle" | "submitting" | "success";
 
 const channelIcons = {
   Email: Mail,
   Phone: Phone,
   WhatsApp: MessageSquare,
+  Instagram: InstagramIcon,
+  LinkedIn: LinkedInIcon,
   Location: MapPin,
 } as const;
 
 export function Contact() {
-  const [values, setValues] = useState<Values>({ name: "", email: "", company: "", message: "" });
+  const [values, setValues] = useState<Values>({
+    name: "",
+    email: "",
+    company: "",
+    message: "",
+    website: "",
+  });
   const [service, setService] = useState(SERVICE_OPTIONS[0]);
   const [budget, setBudget] = useState(BUDGET_OPTIONS[1]);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -160,7 +169,7 @@ export function Contact() {
                   <SuccessPanel
                     key="success"
                     onReset={() => {
-                      setValues({ name: "", email: "", company: "", message: "" });
+                      setValues({ name: "", email: "", company: "", message: "", website: "" });
                       setStatus("idle");
                     }}
                   />
@@ -175,6 +184,21 @@ export function Contact() {
                     noValidate
                     className="flex flex-col gap-5"
                   >
+                    {/* Honeypot: off-canvas for humans, irresistible to bots.
+                        The API silently drops any submission that fills it. */}
+                    <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                      <label htmlFor="website">Website</label>
+                      <input
+                        id="website"
+                        name="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={values.website}
+                        onChange={(event) => set("website")(event.target.value)}
+                      />
+                    </div>
+
                     <div className="flex items-center gap-3">
                       <span className="from-brand/25 to-brand-2/25 text-brand-3 grid size-10 place-items-center rounded-xl bg-gradient-to-br">
                         <MessageSquare className="size-4" strokeWidth={1.7} />

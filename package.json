@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:apps-script": "node scripts/test-apps-script.mjs",
+    "check:contact": "node scripts/check-contact-endpoint.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

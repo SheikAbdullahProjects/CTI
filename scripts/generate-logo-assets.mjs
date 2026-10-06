@@ -1,16 +1,22 @@
 /**
  * One-off asset generator: builds site logo assets from the client's source PNG.
  *
- * The source image has the transparency checkerboard BAKED IN (PNG colorType 2,
- * no alpha channel), so it must be keyed out before use anywhere. This script
- * decodes the PNG, converts the light checkerboard pixels to true transparency,
- * feathers the cutout edge, then emits:
+ * Two source flavours are handled automatically:
+ *
+ *  - true alpha (colorType 6 with real transparency) — used as-is;
+ *  - flat RGB/RGBA with the transparency checkerboard BAKED IN — the light
+ *    checker pixels are keyed out and the cutout edge feathered.
+ *
+ * Feathering only runs for the second case: on an already-clean cutout it would
+ * paint a 1px ghost ring from the colour of fully transparent pixels. Then it emits:
  *
  *   public/brand/cloudive-mark.png      transparent brand mark, 512x512
  *   public/brand/cloudive-icon-192.png  PWA icon
  *   public/brand/cloudive-icon-512.png  PWA icon
- *   src/app/icon.png                    favicon (Next auto-wires <link rel="icon">)
- *   src/app/apple-icon.png              iOS home-screen icon
+ *   app/icon.png                        favicon (Next auto-wires <link rel="icon">)
+ *   app/apple-icon.png                  iOS home-screen icon
+ *   app/opengraph-image.png             OG social card
+ *   app/twitter-image.png               Twitter card (same art as OG)
  *
  * Usage:  node scripts/generate-logo-assets.mjs "C:\path\to\source.png"
  *
@@ -100,40 +106,58 @@ const pixels = Buffer.alloc(width * height * 4);
 }
 
 // ---------------------------------------------------------------------------
-// Key out the baked-in checkerboard: light gray/white pixels become transparent.
-// Checker squares are ~#ffffff and ~#e5e5e5; the artwork is saturated blue, so
-// a low-saturation + high-lightness key cleanly separates them.
+// Decide whether the background is baked in or already transparent.
+// A genuinely cut-out source has a large share of fully transparent pixels.
 // ---------------------------------------------------------------------------
-const isChecker = (r, g, b) => {
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  const sat = max === 0 ? 0 : (max - min) / max; // 0 = pure gray/white
-  return sat < 0.16 && max > 205;
-};
-let keyed = 0;
-for (let i = 0; i < pixels.length; i += 4) {
-  if (isChecker(pixels[i], pixels[i + 1], pixels[i + 2])) {
-    pixels[i + 3] = 0;
-    keyed++;
-  }
+let transparentPixels = 0;
+if (channels === 4) {
+  for (let i = 3; i < pixels.length; i += 4) if (pixels[i] < 250) transparentPixels++;
 }
-console.log(`keyed ${((keyed / (width * height)) * 100).toFixed(1)}% checkerboard pixels`);
+const totalPixels = width * height;
+const sourceHasAlpha = transparentPixels / totalPixels > 0.05;
+console.log(
+  sourceHasAlpha
+    ? `source already has an alpha channel (${((transparentPixels / totalPixels) * 100).toFixed(
+        1,
+      )}% transparent) — no keying needed`
+    : "source is flat — keying out the baked-in checkerboard",
+);
 
-// Feather the cutout: semi-transparent rim on pixels bordering transparency
-// kills the hard white halo when the mark sits on dark surfaces.
-{
-  const w = width;
-  const h = height;
-  const alpha = new Uint8Array(w * h);
-  for (let i = 0, p = 3; i < alpha.length; i++, p += 4) alpha[i] = pixels[p];
-  for (let y = 1; y < h - 1; y++) {
-    for (let x = 1; x < w - 1; x++) {
-      const i = y * w + x;
-      if (alpha[i] > 0) continue;
-      const sum =
-        alpha[i - 1] + alpha[i + 1] + alpha[i - w] + alpha[i + w];
-      const avg = sum / 4;
-      if (avg > 60) pixels[i * 4 + 3] = Math.round(avg * 0.55);
+if (!sourceHasAlpha) {
+  // Key out the baked-in checkerboard: light gray/white pixels become transparent.
+  // Checker squares are ~#ffffff and ~#e5e5e5; the artwork is saturated blue, so
+  // a low-saturation + high-lightness key cleanly separates them.
+  const isChecker = (r, g, b) => {
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const sat = max === 0 ? 0 : (max - min) / max; // 0 = pure gray/white
+    return sat < 0.16 && max > 205;
+  };
+  let keyed = 0;
+  for (let i = 0; i < pixels.length; i += 4) {
+    if (isChecker(pixels[i], pixels[i + 1], pixels[i + 2])) {
+      pixels[i + 3] = 0;
+      keyed++;
+    }
+  }
+  console.log(`keyed ${((keyed / totalPixels) * 100).toFixed(1)}% checkerboard pixels`);
+
+  // Feather the cutout: semi-transparent rim on pixels bordering transparency
+  // kills the hard white halo when the mark sits on dark surfaces.
+  {
+    const w = width;
+    const h = height;
+    const alpha = new Uint8Array(w * h);
+    for (let i = 0, p = 3; i < alpha.length; i++, p += 4) alpha[i] = pixels[p];
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const i = y * w + x;
+        if (alpha[i] > 0) continue;
+        const sum =
+          alpha[i - 1] + alpha[i + 1] + alpha[i - w] + alpha[i + w];
+        const avg = sum / 4;
+        if (avg > 60) pixels[i * 4 + 3] = Math.round(avg * 0.55);
+      }
     }
   }
 }
@@ -303,7 +327,9 @@ write("app/apple-icon.png", encodePng(padSquare(trimmed.rgba, trimmed.w, trimmed
       card[o + 3] = 255;
     }
   }
-  write("app/opengraph-image.png", encodePng(card, w, h));
+  const cardPng = encodePng(card, w, h);
+  write("app/opengraph-image.png", cardPng);
+  write("app/twitter-image.png", cardPng);
 }
 
 console.log("\nAll assets generated.");

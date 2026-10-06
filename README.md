@@ -14,12 +14,14 @@ npm run dev        # http://localhost:3000
 npm run build      # production build
 npm run typecheck  # tsc --noEmit
 npm run lint       # eslint
+npm run test:apps-script  # runs the Sheet/Gmail script against stubbed Google APIs
+npm run check:contact     # health-checks the deployed script and submits a real test enquiry
 ```
 
 Set the canonical URL for metadata/sitemap/robots in production:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://cloudivetech.com
+NEXT_PUBLIC_SITE_URL=https://www.cloudivetechinnovation.in
 ```
 
 ## Animation architecture
@@ -63,9 +65,33 @@ replacing `components/visuals/project-visual.tsx` / the team tiles with `next/im
 
 ## Contact form
 
-`components/sections/contact.tsx` posts to the route handler in
-`app/api/contact/route.ts`, which validates server-side. The handler currently logs the
-enquiry; wire it to email/CRM (Resend, HubSpot, Slack webhook…) where marked `TODO`.
+`components/sections/contact.tsx` posts to the route handler in `app/api/contact/route.ts`,
+which validates server-side (plus a honeypot and length caps), then delivers the enquiry to a
+**Google Sheet** and **email** through a Google Apps Script web app:
+
+```
+contact form → /api/contact → Apps Script → Sheet row
+                                          ↘ email to the team
+```
+
+Set `CONTACT_SHEET_WEBHOOK_URL` (and optionally `CONTACT_SHEET_WEBHOOK_SECRET`) — see
+[docs/contact-form-setup.md](docs/contact-form-setup.md) for the deploy steps,
+[docs/apps-script/Code.gs](docs/apps-script/Code.gs) for the script itself,and [.env.example](.env.example) for the full variable list. `npm run check:contact` verifies the
+deployed script end to end — health check, one real submission, and confirmation that the row
+landed and Gmail accepted the notification.
+
+The row is written **before** the Gmail notification is attempted, and the outcome is recorded
+in an `Email sent` column, so a mail outage can never lose an enquiry — `sendPendingEmails()`
+re-sends anything missing a `Yes` and an hourly trigger can run it for you. A failed Sheet write
+returns `502` rather than a false success, and an optional Resend sender can replace or join the
+Apps Script mailer.
+
+[docs/example-enquiries-sheet.csv](docs/example-enquiries-sheet.csv) is the sheet template
+(import it, or let the script build the tab itself). `npm run test:apps-script` executes the
+script locally against stubbed Google APIs and prints the sheet it produced.
+
+With no target configured the route logs the enquiry and answers `{ stored: false }`, so local
+development needs no secrets.
 
 ## SEO
 
@@ -77,6 +103,8 @@ Metadata, Open Graph, Twitter cards, robots directives and JSON-LD
 
 ```
 app/                 layout, page, api/contact, sitemap, robots
+docs/                contact-form-setup.md, example-enquiries-sheet.csv,
+                     apps-script/ (Code.gs, appsscript.json)
 components/
   layout/            navbar, footer, back-to-top, logo
   providers/         theme, smooth-scroll, motion
@@ -87,4 +115,5 @@ components/
                      spotlight-card, theme-toggle, social-icons, aurora
   visuals/           ai-orb, project-visual
 lib/                 content.ts (site data), scroll.ts, utils.ts
+scripts/             generate-logo-assets.mjs, test-apps-script.mjs
 ```

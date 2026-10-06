@@ -100,6 +100,8 @@ const structuredData = {
       slogan: "Engineering the web, app and AI systems modern teams scale on.",
       email: company.email,
       telephone: company.phoneRaw,
+      /** Public profiles — keeps the knowledge panel's "social profiles" in sync. */
+      sameAs: company.profiles.map((profile) => profile.href),
       address: {
         "@type": "PostalAddress",
         addressLocality: company.locality,
