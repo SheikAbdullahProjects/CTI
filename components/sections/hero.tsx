@@ -1,8 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Play } from "lucide-react";
-import { AiOrb } from "@/components/visuals/ai-orb";
+import { ArrowRight, Check, Play, Receipt } from "lucide-react";
 import { AuroraBackground } from "@/components/ui/aurora";
 import { MagneticButton } from "@/components/ui/buttons";
 import { SplitText } from "@/components/ui/text";
@@ -106,12 +105,12 @@ export function Hero() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
+          initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="relative"
+          transition={{ duration: 1.1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mx-auto w-full max-w-md"
         >
-          <AiOrb />
+          <CounterPreview />
         </motion.div>
       </div>
 
@@ -132,5 +131,72 @@ export function Hero() {
         </span>
       </motion.div>
     </section>
+  );
+}
+
+/**
+ * A plain mock of the billing screen clients actually get: today's bills,
+ * stock count and one printed bill. No abstract artwork to interpret.
+ */
+function CounterPreview() {
+  return (
+    <div className="glass-strong relative overflow-hidden rounded-[2rem] p-5 shadow-[0_40px_120px_-50px_var(--brand)] sm:p-6">
+      <div className="bg-grid absolute inset-0 opacity-30" aria-hidden />
+      <div className="relative flex flex-col gap-3.5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="from-brand to-brand-2 grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-white">
+              <Receipt className="size-4" strokeWidth={1.9} />
+            </span>
+            <div className="leading-tight">
+              <p className="text-fg text-sm font-semibold">Today at the counter</p>
+              <p className="text-muted text-[0.65rem]">SRM Electronics · billing</p>
+            </div>
+          </div>
+          <span className="text-muted flex items-center gap-1.5 text-[0.65rem]">
+            <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
+            Live
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <div className="glass rounded-2xl p-3.5">
+            <p className="text-muted text-[0.58rem] tracking-[0.16em] uppercase">Bills today</p>
+            <p className="text-fg mt-1 text-lg font-semibold tabular-nums">₹42,680</p>
+            <p className="text-[0.65rem] text-emerald-400">18 bills · 3 pending</p>
+          </div>
+          <div className="glass rounded-2xl p-3.5">
+            <p className="text-muted text-[0.58rem] tracking-[0.16em] uppercase">In stock</p>
+            <p className="text-fg mt-1 text-lg font-semibold tabular-nums">1,240</p>
+            <p className="text-[0.65rem] text-amber-400">6 items low</p>
+          </div>
+        </div>
+
+        <div className="glass rounded-2xl p-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-muted text-[0.6rem] tracking-[0.16em] uppercase">Bill #1042</span>
+            <span className="gradient-brand rounded-full px-2 py-0.5 text-[0.55rem] font-bold tracking-wider text-white">
+              PAID
+            </span>
+          </div>
+          <ul className="mt-2.5 flex flex-col gap-1.5 text-xs">
+            <li className="flex items-center justify-between gap-3">
+              <span className="text-muted">Ceiling fan × 2</span>
+              <span className="text-fg tabular-nums">₹3,180</span>
+            </li>
+            <li className="flex items-center justify-between gap-3">
+              <span className="text-muted">Copper wire · 90 m</span>
+              <span className="text-fg tabular-nums">₹2,240</span>
+            </li>
+            <li className="border-border/70 flex items-center justify-between gap-3 border-t pt-2 text-[0.7rem] font-semibold">
+              <span className="text-fg">Total incl. GST</span>
+              <span className="text-brand-3 tabular-nums">₹6,396</span>
+            </li>
+          </ul>
+        </div>
+
+        <p className="text-muted text-center text-[0.65rem]">Print · WhatsApp · stock updated automatically</p>
+      </div>
+    </div>
   );
 }
