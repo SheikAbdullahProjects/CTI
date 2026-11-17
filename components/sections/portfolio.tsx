@@ -13,9 +13,9 @@ type Filter = "all" | ServiceKind;
 
 const filters: { id: Filter; label: string }[] = [
   { id: "all", label: "All work" },
-  { id: "web", label: "Web & App" },
-  { id: "marketing", label: "Digital Marketing" },
-  { id: "ai", label: "AI Automation" },
+  { id: "billing", label: "Billing & stock" },
+  { id: "ecommerce", label: "Online store" },
+  { id: "operations", label: "Operations" },
 ];
 
 export function Portfolio() {
@@ -56,10 +56,10 @@ export function Portfolio() {
     <section id="work" className="section-pad relative scroll-mt-24">
       <div className="container-x flex flex-col gap-12">
         <SectionHeading
-          eyebrow="Selected work"
-          title="Recent builds,"
-          highlight="shipped end to end"
-          description="Billing, job card and operations platforms we have designed, built and handed over. Open any card for what it does under the hood."
+          eyebrow="Our work"
+          title="Six projects,"
+          highlight="running every day"
+          description="Billing counters, stock rooms and one online store — built for real shops and handed over to real staff. Tap any card to see what it does."
         />
 
         {/* filter pills */}
@@ -101,8 +101,8 @@ export function Portfolio() {
         </div>
 
         {/* grid */}
-        {/* Two columns from tablet up: with four case studies a 2×2 grid reads
-            as deliberate, where a 3-column grid would orphan the last card. */}
+        {/* Two columns from tablet up keeps each card wide enough to read the
+            feature chips without crowding. */}
         <motion.div layout className="grid gap-6 sm:grid-cols-2">
           <AnimatePresence mode="popLayout">
             {visible.map((project, index) => (
@@ -266,7 +266,7 @@ function CaseStudyModal({ project, onClose }: { project: Project; onClose: () =>
           </div>
 
           <div className="flex flex-col gap-3">
-            <h4 className="text-sm font-semibold tracking-[0.18em] uppercase">Stack</h4>
+            <h4 className="text-sm font-semibold tracking-[0.18em] uppercase">Built with</h4>
             <ul className="flex flex-wrap gap-2">
               {project.stack.map((tech) => (
                 <li key={tech} className="glass rounded-full px-3 py-1.5 text-xs font-medium">
@@ -278,7 +278,7 @@ function CaseStudyModal({ project, onClose }: { project: Project; onClose: () =>
 
           <div className="border-border/70 flex flex-wrap items-center justify-between gap-4 border-t pt-6">
             <p className="text-muted max-w-sm text-sm">
-              Want the same outcome for your product? We&apos;ll walk you through the exact playbook on a 20-minute call.
+              Want something like this for your shop? Tell us what you do and we will say what it would take.
             </p>
             <a
               href="#contact"
@@ -290,7 +290,7 @@ function CaseStudyModal({ project, onClose }: { project: Project; onClose: () =>
               }}
               className="gradient-brand inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white"
             >
-              Discuss a project
+              Talk to us
               <ArrowUpRight className="size-4" />
             </a>
           </div>

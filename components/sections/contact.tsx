@@ -9,8 +9,13 @@ import { InstagramIcon, LinkedInIcon } from "@/components/ui/social-icons";
 import { company, contactChannels } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-const SERVICE_OPTIONS = ["Web & App Development", "Digital Marketing", "AI Automation", "Not sure yet"];
-const BUDGET_OPTIONS = ["Under ₹25k", "₹25k – ₹75k", "₹75k – ₹2L", "₹2L and above"];
+const SERVICE_OPTIONS = [
+  "Billing software",
+  "Stock / inventory software",
+  "Website or online store",
+  "Not sure yet",
+];
+const BUDGET_OPTIONS = ["Under ₹20,000", "₹20,000 – ₹50,000", "₹50,000 – ₹1,00,000", "Not sure yet"];
 
 type Values = { name: string; email: string; company: string; message: string; website: string };
 type Status = "idle" | "submitting" | "success";
@@ -89,9 +94,9 @@ export function Contact() {
           <SectionHeading
             align="left"
             eyebrow="Contact"
-            title="Tell us the outcome,"
-            highlight="we will scope the path"
-            description="Share a little context and you will hear from a principal — not a sales bot — within one business day."
+            title="Tell us what your shop needs,"
+            highlight="we will reply"
+            description="Write in plain words what you want to stop doing on paper. We will reply within one working day with what is possible and what it costs."
           />
 
           <Reveal delay={0.1}>
@@ -135,9 +140,9 @@ export function Contact() {
               </span>
               <ol className="flex flex-col gap-3">
                 {[
-                  "We read your brief and reply within one business day.",
-                  "A 30-minute call to pressure-test scope and constraints.",
-                  "A written plan with timeline, team and fixed price.",
+                  "We read your message and reply within one working day.",
+                  "A short call to understand how your shop works today.",
+                  "One page with what it will do, the timeline and a fixed price.",
                 ].map((step, index) => (
                   <li key={step} className="flex items-start gap-3 text-sm">
                     <span className="gradient-brand mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-[0.62rem] font-bold text-white">
@@ -149,10 +154,10 @@ export function Contact() {
               </ol>
               <div className="text-muted flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--border)] pt-4 text-xs">
                 <span className="flex items-center gap-1.5">
-                  <Clock className="size-3.5" /> Replies in ~4 business hours
+                  <Clock className="size-3.5" /> Reply in about one working day
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <ShieldCheck className="size-3.5" /> NDA on request
+                  <ShieldCheck className="size-3.5" /> Fixed price before we start
                 </span>
               </div>
             </div>
@@ -204,7 +209,7 @@ export function Contact() {
                         <MessageSquare className="size-4" strokeWidth={1.7} />
                       </span>
                       <div>
-                        <h3 className="text-lg font-semibold">Project brief</h3>
+                        <h3 className="text-lg font-semibold">Tell us what you need</h3>
                         <p className="text-muted text-xs">Takes about two minutes</p>
                       </div>
                     </div>
@@ -220,7 +225,7 @@ export function Contact() {
                       />
                       <FloatingField
                         id="email"
-                        label="Work email"
+                        label="Email"
                         type="email"
                         value={values.email}
                         onChange={set("email")}
@@ -231,7 +236,7 @@ export function Contact() {
 
                     <FloatingField
                       id="company"
-                      label="Company / product"
+                      label="Shop / company name"
                       value={values.company}
                       onChange={set("company")}
                       autoComplete="organization"
@@ -253,7 +258,7 @@ export function Contact() {
 
                     <FloatingField
                       id="message"
-                      label="What are you building?"
+                      label="What do you need?"
                       value={values.message}
                       onChange={set("message")}
                       error={errors.message}
@@ -280,7 +285,7 @@ export function Contact() {
                         strength={0.14}
                         icon={status === "submitting" ? undefined : <ArrowRight className="size-4" />}
                       >
-                        {status === "submitting" ? "Sending…" : "Send project brief"}
+                        {status === "submitting" ? "Sending…" : "Send message"}
                       </MagneticButton>
                     </div>
                   </motion.form>
@@ -513,10 +518,10 @@ function SuccessPanel({ onReset }: { onReset: () => void }) {
       </motion.svg>
 
       <div className="flex flex-col gap-3">
-        <h3 className="text-2xl font-semibold">Brief received — thank you.</h3>
+        <h3 className="text-2xl font-semibold">Message received — thank you.</h3>
         <p className="text-muted max-w-md text-sm leading-relaxed">
-          A principal from the Cloudive team will reply within one business day with next steps and a suggested call
-          time. Check your inbox (and spam, just in case).
+          We will reply within one working day with next steps and a suggested call time. Check your inbox (and spam,
+          just in case).
         </p>
       </div>
 
@@ -524,7 +529,7 @@ function SuccessPanel({ onReset }: { onReset: () => void }) {
         <span className="grid size-6 place-items-center rounded-full bg-emerald-400/20">
           <Check className="size-3.5 text-emerald-400" strokeWidth={3} />
         </span>
-        <span className="text-muted text-xs">Average first reply: 4 hours during business days</span>
+        <span className="text-muted text-xs">We usually reply the same working day</span>
       </div>
 
       <button
@@ -532,7 +537,7 @@ function SuccessPanel({ onReset }: { onReset: () => void }) {
         onClick={onReset}
         className="text-muted hover:text-fg cursor-pointer text-sm underline decoration-dotted underline-offset-4 transition-colors"
       >
-        Send another brief
+        Send another message
       </button>
     </motion.div>
   );

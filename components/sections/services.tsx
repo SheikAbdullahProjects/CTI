@@ -1,15 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Code2, Megaphone, Sparkles, type LucideIcon } from "lucide-react";
+import { ArrowRight, Check, Receipt, ShoppingBag, Wrench, type LucideIcon } from "lucide-react";
 import { SectionHeading, StaggerGroup, StaggerItem } from "@/components/ui/reveal";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { services, type Service } from "@/lib/content";
 
 const icons: Record<Service["icon"], LucideIcon> = {
-  code: Code2,
-  megaphone: Megaphone,
-  sparkles: Sparkles,
+  receipt: Receipt,
+  store: ShoppingBag,
+  support: Wrench,
 };
 
 export function Services() {
@@ -18,9 +18,9 @@ export function Services() {
       <div className="container-x flex flex-col gap-14">
         <SectionHeading
           eyebrow="What we do"
-          title="Three capabilities,"
-          highlight="one accountable team"
-          description="Strategy, design, engineering and growth under one roof — so nothing gets lost between an agency, a freelancer and your roadmap."
+          title="Three things,"
+          highlight="done properly"
+          description="Most of our clients need one of these. If you are not sure which, tell us how your shop works and we will say honestly what will help."
         />
 
         <StaggerGroup className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -60,16 +60,13 @@ export function Services() {
                   </ul>
 
                   <div className="border-border/70 mt-auto flex items-center justify-between border-t pt-5">
-                    <div className="leading-tight">
-                      <p className="text-gradient text-lg font-semibold">{service.metric.value}</p>
-                      <p className="text-muted text-[0.7rem] tracking-wide uppercase">{service.metric.label}</p>
-                    </div>
+                    <span className="text-muted text-xs">Clear price before we start</span>
                     <a
                       href="#contact"
                       className="text-fg group/link inline-flex items-center gap-1.5 text-sm font-medium"
                     >
                       <span className="relative">
-                        Learn more
+                        Ask about this
                         <span className="bg-brand absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 transition-transform duration-400 group-hover/link:scale-x-100" />
                       </span>
                       <ArrowRight className="size-4 transition-transform duration-400 group-hover/link:translate-x-1" />

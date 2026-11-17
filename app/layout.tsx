@@ -6,7 +6,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import { company, siteFacts } from "@/lib/content";
+import { company } from "@/lib/content";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,27 +24,26 @@ const display = Space_Grotesk({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.cloudivetechinnovation.in";
 const siteName = "Cloudive Tech Innovation";
 const description =
-  "Cloudive Tech Innovation is a product studio building high-conversion web platforms, mobile apps, digital marketing engines and AI automation for growing companies.";
+  "Cloudive Tech Innovation builds billing, inventory and online store software for shops and small businesses in Tamil Nadu — with staff training and support after launch.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} — Web, App & AI Automation Studio`,
+    default: `${siteName} — Billing & inventory software for small businesses`,
     template: `%s | ${siteName}`,
   },
   description,
   applicationName: siteName,
   category: "technology",
   keywords: [
-    "web development agency",
-    "app development company",
-    "AI automation agency",
-    "digital marketing agency",
-    "Next.js development",
-    "LLM agents",
-    "workflow automation",
-    "technical SEO",
-    "product design studio",
+    "billing software",
+    "GST billing software",
+    "inventory management software",
+    "shop billing software",
+    "online store development",
+    "job card software",
+    "Tamil Nadu",
+    "Pudukkottai",
     "Cloudive Tech Innovation",
   ],
   authors: [{ name: siteName, url: siteUrl }],
@@ -55,13 +54,13 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName,
-    title: `${siteName} — Web, App & AI Automation Studio`,
+    title: `${siteName} — Billing & inventory software for small businesses`,
     description,
     locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteName} — Web, App & AI Automation Studio`,
+    title: `${siteName} — Billing & inventory software for small businesses`,
     description,
     creator: "@cloudive",
   },
@@ -97,7 +96,7 @@ const structuredData = {
       name: siteName,
       url: siteUrl,
       logo: `${siteUrl}/brand/cloudive-icon-512.png`,
-      slogan: "Engineering the web, app and AI systems modern teams scale on.",
+      slogan: "Billing, inventory and online store software for small businesses.",
       email: company.email,
       telephone: company.phoneRaw,
       /** Public profiles — keeps the knowledge panel's "social profiles" in sync. */
@@ -126,12 +125,6 @@ const structuredData = {
       priceRange: "₹₹",
       areaServed: ["India", "Worldwide"],
       provider: { "@id": `${siteUrl}/#organization` },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: siteFacts.averageRating.toFixed(1),
-        reviewCount: String(siteFacts.reviewCount),
-        bestRating: "5",
-      },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Cloudive services",
@@ -140,25 +133,25 @@ const structuredData = {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Web & App Development",
+              name: "Billing & inventory software",
               description:
-                "Next.js web platforms, React Native apps, design systems, APIs and DevOps.",
+                "GST invoices, quotations, item and stock management, part payments and reports.",
             },
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Digital Marketing",
-              description: "Technical SEO, paid acquisition, lifecycle automation and CRO programs.",
+              name: "Websites & online stores",
+              description: "Business websites and online stores with cart, checkout and a simple admin.",
             },
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "AI Automation",
-              description: "Custom LLM agents, RAG pipelines and operations workflow automation.",
+              name: "Staff & job tracking",
+              description: "Job cards, technician assignment, staff logins and attendance.",
             },
           },
         ],

@@ -1,58 +1,57 @@
 /**
  * Single source of truth for site copy and structured data.
  * Keeping content here makes sections purely presentational and easy to re-theme.
+ *
+ * The site is written for shop owners and small business clients, so copy stays
+ * plain: what we build, what it does for them, what it costs them to get started.
  */
 
-export type ServiceKind = "web" | "marketing" | "ai";
+export type ServiceKind = "billing" | "ecommerce" | "operations";
 
 export type Service = {
   id: ServiceKind;
   title: string;
   tagline: string;
   description: string;
-  icon: "code" | "megaphone" | "sparkles";
+  icon: "receipt" | "store" | "support";
   bullets: string[];
   accent: string;
-  metric: { value: string; label: string };
 };
 
 export const services: Service[] = [
   {
-    id: "web",
-    title: "Web & App Development",
-    tagline: "Product engineering",
+    id: "billing",
+    title: "Billing & inventory software",
+    tagline: "For shops",
     description:
-      "Production-grade web platforms and mobile apps built on Next.js, React Native and type-safe APIs — engineered for speed, scale and conversion.",
-    icon: "code",
+      "Software that runs your counter: make a bill in seconds, keep stock up to date, and see what sold today without opening a notebook.",
+    icon: "receipt",
     bullets: [
-      "Next.js & React Native builds",
-      "Design systems + headless CMS",
-      "APIs, integrations & DevOps",
+      "GST invoices, quotations and print-outs",
+      "Item, price and stock management",
+      "Part payments and customer balances",
     ],
     accent: "from-sky-400 to-blue-600",
-    metric: { value: "0.9s", label: "avg. LCP shipped" },
   },
   {
-    id: "marketing",
-    title: "Digital Marketing",
-    tagline: "Growth engine",
+    id: "ecommerce",
+    title: "Websites & online stores",
+    tagline: "For selling online",
     description:
-      "Full-funnel performance marketing, SEO and lifecycle automation that turns traffic into pipeline — measured against revenue, not vanity metrics.",
-    icon: "megaphone",
-    bullets: ["Technical SEO & content engines", "Paid social + search scaling", "CRO and lifecycle email"],
+      "A simple, fast website for your business or an online store your customers can order from on their phone.",
+    icon: "store",
+    bullets: ["Business website with your contact details", "Online store with cart and checkout", "Easy admin to add products and prices"],
     accent: "from-violet-400 to-fuchsia-600",
-    metric: { value: "4.3x", label: "median ROAS" },
   },
   {
-    id: "ai",
-    title: "AI Automation",
-    tagline: "Applied intelligence",
+    id: "operations",
+    title: "Staff & job tracking",
+    tagline: "For daily work",
     description:
-      "We map your operations, then deploy LLM agents, RAG pipelines and workflow automation that remove hours of manual work from every team.",
-    icon: "sparkles",
-    bullets: ["Custom LLM agents & RAG", "Ops workflow automation", "Model evals & guardrails"],
+      "Track every job, repair or service from entry to completion, so nothing is forgotten and every staff member knows what to do next.",
+    icon: "support",
+    bullets: ["Job cards and status updates", "Staff logins and roles", "Attendance and workload at a glance"],
     accent: "from-cyan-300 to-indigo-600",
-    metric: { value: "38h", label: "saved per team / month" },
   },
 ];
 
@@ -63,9 +62,6 @@ export type Stat = {
   hint: string;
   decimals?: number;
 };
-
-// `stats` is derived from the shipped projects and reviews further down this file,
-// so the counters can never drift out of sync with the case studies and quotes.
 
 export type ProcessStep = {
   step: string;
@@ -78,52 +74,44 @@ export type ProcessStep = {
 export const processSteps: ProcessStep[] = [
   {
     step: "01",
-    title: "Discover",
+    title: "Talk",
     description:
-      "Deep-dive workshops with your team to map users, revenue paths, technical constraints and the metrics that will define success.",
-    duration: "Week 1",
-    deliverables: ["Stakeholder interviews", "Opportunity map", "Success metrics"],
+      "A short call or WhatsApp chat about your shop: what you sell, how billing works today and what you want to stop doing on paper.",
+    duration: "Day 1",
+    deliverables: ["Short call", "Clear list of what you need"],
   },
   {
     step: "02",
-    title: "Architect",
+    title: "Plan",
     description:
-      "We translate strategy into a system design: information architecture, data models, integration surface and an AI feasibility pass.",
-    duration: "Week 1–2",
-    deliverables: ["Solution architecture", "AI feasibility report", "Roadmap & estimate"],
+      "We send one page: exactly what the software will do, how long it will take and the price. You approve before we start.",
+    duration: "Day 2–3",
+    deliverables: ["Fixed price", "Timeline"],
   },
   {
     step: "03",
-    title: "Design",
+    title: "Build",
     description:
-      "High-fidelity, motion-aware interface design in Figma — built as a tokenised design system your engineers can consume directly.",
-    duration: "Week 2–4",
-    deliverables: ["Design system", "Interactive prototype", "Motion spec"],
+      "We build it and show you a working demo each week, so you can correct anything while it is still easy to change.",
+    duration: "2–6 weeks",
+    deliverables: ["Weekly demo", "Your feedback added"],
   },
   {
     step: "04",
-    title: "Build",
+    title: "Handover",
     description:
-      "Two-week sprints with weekly demos, automated tests, CI/CD preview environments and performance budgets enforced in the pipeline.",
-    duration: "Week 4–10",
-    deliverables: ["Sprint increments", "Automated test suite", "Preview deploys"],
-  },
-  {
-    step: "05",
-    title: "Launch & Scale",
-    description:
-      "Zero-downtime release, observability wiring, growth experiments and an automation backlog that keeps compounding after go-live.",
-    duration: "Week 10+",
-    deliverables: ["Launch runbook", "Analytics & dashboards", "Automation backlog"],
+      "We install it, enter your items and staff, train your team on it, and stay reachable for questions after launch.",
+    duration: "After launch",
+    deliverables: ["Staff training", "Support after launch"],
   },
 ];
 
 export type Project = {
   id: string;
   title: string;
-  /** Who it was built for. Omitted until the client has signed it off publicly. */
+  /** Who it was built for. */
   client?: string;
-  /** Shown where a client name would sit (e.g. "Billing · web app"). */
+  /** Shown where a client name would sit (e.g. "Billing · electronics shop"). */
   metaLabel: string;
   category: ServiceKind;
   categoryLabel: string;
@@ -140,318 +128,163 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "product-billing",
-    client: "SRM Sales and Service",
-    title: "Product billing website",
-    metaLabel: "Billing · product sales",
-    category: "web",
-    categoryLabel: "Web & App",
+    id: "srm-electronics",
+    client: "SRM Electronics",
+    title: "Electronics billing software",
+    metaLabel: "Billing · electronics shop",
+    category: "billing",
+    categoryLabel: "Billing software",
     summary:
-      "A billing system for SRM's product sales counter: item and stock master, quotations, GST-ready invoices, part payments and printable PDF bills — with separate logins for counter staff and owners.",
-    features: ["Item & stock master", "Quotation → invoice", "GST-ready PDF bills", "Part-payment tracking"],
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Razorpay"],
+      "Billing software for an electronics shop: add items and prices, make a bill or quotation, record part payments and print a GST invoice. Counter staff and the owner each get their own login.",
+    features: [
+      "Billing and quotations",
+      "Item and stock master",
+      "GST invoices, print and share",
+      "Part payments and balances",
+    ],
+    stack: ["Next.js", "TypeScript", "MySQL"],
     visual: "invoice",
     accent: ["#38bdf8", "#4f46e5"],
   },
   {
-    id: "service-billing",
-    client: "SRM Sales and Service",
-    title: "Service billing website",
-    metaLabel: "Billing · service jobs",
-    category: "web",
-    categoryLabel: "Web & App",
+    id: "dht-recharge",
+    client: "DHT",
+    title: "Recharge billing & maintenance",
+    metaLabel: "Billing · recharge and repairs",
+    category: "billing",
+    categoryLabel: "Billing software",
     summary:
-      "Job-based service billing for SRM's service desk: raise an invoice from a job card, add labour and spare parts, track AMC and warranty renewals, then send the bill to the customer over WhatsApp or email.",
-    features: ["Job cards & labour", "Spare parts on bills", "AMC / warranty renewals", "WhatsApp & email delivery"],
-    stack: ["Next.js", "Node.js", "MySQL", "Razorpay"],
+      "A recharge and service billing system: record daily recharge entries, keep customer dues in one place, and track every maintenance job until it is closed and billed.",
+    features: [
+      "Daily recharge entries",
+      "Customer dues and history",
+      "Maintenance job register",
+      "Monthly billing reports",
+    ],
+    stack: ["Next.js", "Node.js", "MySQL"],
     visual: "dashboard",
     accent: ["#22d3ee", "#3b82f6"],
   },
   {
-    id: "jobcard-staff",
-    client: "Royal Samsons",
-    title: "Job card & staff management website",
-    metaLabel: "Operations · job cards + staff",
-    category: "web",
-    categoryLabel: "Web & App",
+    id: "royal-jobcards",
+    client: "Royal",
+    title: "Job card & staff management",
+    metaLabel: "Operations · job cards and staff",
+    category: "operations",
+    categoryLabel: "Operations",
     summary:
-      "Royal Samsons' service operations portal: every repair enters as a job card, moves through technician assignment and status updates, and ends in a billed, closed job — with staff logins, roles and attendance managed in the same system.",
-    features: ["Job card lifecycle", "Technician assignment", "Staff roles & logins", "Attendance & workload view"],
-    stack: ["Next.js", "Node.js", "PostgreSQL", "WhatsApp"],
+      "A service operations portal: every repair enters as a job card, moves through technician assignment and status updates, and ends as a billed, closed job. Staff logins, roles and attendance sit in the same system.",
+    features: [
+      "Job card lifecycle",
+      "Technician assignment",
+      "Staff roles and logins",
+      "Attendance and workload view",
+    ],
+    stack: ["Next.js", "Node.js", "MySQL", "WhatsApp"],
     visual: "mesh",
     accent: ["#f59e0b", "#ef4444"],
   },
   {
-    id: "junction-service-billing",
-    client: "First Junction",
-    title: "Service billing website",
-    metaLabel: "Billing · service invoices",
-    category: "web",
-    categoryLabel: "Web & App",
+    id: "balaji-crackers",
+    client: "Balaji Crackers",
+    title: "Crackers online store",
+    metaLabel: "Online store · crackers",
+    category: "ecommerce",
+    categoryLabel: "Online store",
     summary:
-      "A service billing platform for First Junction: service entries priced with labour and materials, GST-ready invoices with part-payment tracking, and a monthly statement view that keeps every customer's outstanding balance visible at a glance.",
-    features: ["Service entry to invoice", "GST-ready invoicing", "Part-payment tracking", "Outstanding statements"],
-    stack: ["Next.js", "TypeScript", "MySQL", "Razorpay"],
-    visual: "invoice",
-    accent: ["#34d399", "#0d9488"],
-  },
-];
-
-export type Testimonial = {
-  quote: string;
-  name: string;
-  role: string;
-  company: string;
-  rating: number;
-  initials: string;
-  accent: string;
-};
-
-// ⚠️ TODO(replace): these two quotes are placeholders written by the assistant.
-// Swap them for the exact words SRM Sales and Service and First Junction gave you
-// (Google review, WhatsApp message or email) before this site goes live.
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "They understood how our counter actually works before writing any code. Billing, stock and payments now sit in one place, and our staff picked it up in a day.",
-    name: "SRM Sales and Service",
-    role: "Product billing website",
-    company: "",
-    rating: 5,
-    initials: "SR",
-    accent: "from-sky-400 to-blue-600",
-  },
-  {
-    quote:
-      "Clear scope, steady updates and a billing site that fits our process instead of fighting it. Support after launch has been quick too.",
-    name: "First Junction",
-    role: "Service billing website",
-    company: "",
-    rating: 5,
-    initials: "FJ",
-    accent: "from-violet-400 to-fuchsia-600",
-  },
-];
-
-/**
- * Facts derived from the shipped work and the published reviews above.
- * Counters, star ratings and structured data all read from here, so the
- * numbers on the page can never contradict the case studies and quotes.
- */
-export const siteFacts = {
-  projectCount: projects.length,
-  reviewCount: testimonials.length,
-  averageRating: Number(
-    (testimonials.reduce((total, review) => total + review.rating, 0) / testimonials.length).toFixed(1),
-  ),
-  serviceCount: services.length,
-};
-
-/** Animated counters in the "Why Cloudive" strip. */
-export const stats: Stat[] = [
-  {
-    value: siteFacts.projectCount,
-    suffix: "",
-    label: "Projects delivered",
-    hint: "billing, job card and business web apps",
-  },
-  {
-    value: siteFacts.reviewCount,
-    suffix: "",
-    label: "Client reviews",
-    hint: siteFacts.averageRating >= 5 ? "every one of them five stars" : "verified client reviews",
-  },
-  {
-    value: siteFacts.averageRating,
-    suffix: "/5",
-    label: "Average rating",
-    hint: "from verified client reviews",
-    decimals: 1,
-  },
-];
-
-/**
- * Pricing and team content is intentionally kept here even though the
- * "Engagement models" and "The team" sections are no longer rendered —
- * re-enable by restoring their section components and page imports.
- */
-export type Plan = {
-  id: string;
-  name: string;
-  blurb: string;
-  monthly: number;
-  yearly: number;
-  popular?: boolean;
-  features: string[];
-  cta: string;
-};
-
-export const plans: Plan[] = [
-  {
-    id: "starter",
-    name: "Launch",
-    blurb: "For founders validating a product or a first digital presence.",
-    monthly: 24999,
-    yearly: 19999,
+      "An online crackers shop: a product list with prices and offers, cart and checkout, and order confirmation for the customer. The owner gets a simple admin screen to add products, change stock and see every order.",
     features: [
-      "Marketing site up to 8 pages",
-      "Design system starter kit",
-      "Core SEO + analytics setup",
-      "1 automation workflow",
-      "Email support, 48h response",
+      "Product list with prices and offers",
+      "Cart and checkout",
+      "Order confirmation",
+      "Admin for products and orders",
     ],
-    cta: "Start a project",
+    stack: ["Next.js", "TypeScript", "Node.js"],
+    visual: "commerce",
+    accent: ["#fb923c", "#ef4444"],
   },
   {
-    id: "growth",
-    name: "Growth",
-    blurb: "For funded teams shipping a real product and compounding demand.",
-    monthly: 59999,
-    yearly: 47999,
-    popular: true,
+    id: "genziio",
+    client: "Genziio",
+    title: "Menswear billing & inventory",
+    metaLabel: "Billing · clothing store",
+    category: "billing",
+    categoryLabel: "Billing software",
+    summary:
+      "Billing and stock control for a menswear shop: stock kept size and colour wise, quick counter billing, purchase entries and a daily sales report the owner can check from the phone.",
     features: [
-      "Web or mobile product build",
-      "Dedicated squad (design + eng + growth)",
-      "Sprint demos & preview deploys",
-      "5 automation workflows + AI agent",
-      "Performance & conversion program",
-      "Slack channel, 4h response",
+      "Size and colour wise stock",
+      "Fast counter billing",
+      "Purchase and stock updates",
+      "Daily sales reports",
     ],
-    cta: "Book a strategy call",
+    stack: ["Next.js", "TypeScript", "MySQL"],
+    visual: "app",
+    accent: ["#818cf8", "#6366f1"],
   },
   {
-    id: "scale",
-    name: "Scale",
-    blurb: "For platform teams modernising a fleet of products and processes.",
-    monthly: 124999,
-    yearly: 99999,
+    id: "super-cakes",
+    client: "Super Cakes",
+    title: "Shop billing & inventory",
+    metaLabel: "Billing · bakery",
+    category: "billing",
+    categoryLabel: "Billing software",
+    summary:
+      "Billing and inventory for a cake shop: take counter and advance orders, print bills, track ingredients and finished stock, and see what sold each day.",
     features: [
-      "Multi-product roadmap ownership",
-      "Solution architecture & platform audit",
-      "Unlimited automation scoping",
-      "AI ops with evals & guardrails",
-      "On-call SRE & observability",
-      "Quarterly executive business review",
+      "Counter and advance orders",
+      "Bill printing",
+      "Ingredient and stock tracking",
+      "Daily sales summary",
     ],
-    cta: "Talk to leadership",
-  },
-];
-
-export type TeamMember = {
-  name: string;
-  role: string;
-  focus: string;
-  initials: string;
-  accent: string;
-};
-
-export const team: TeamMember[] = [
-  {
-    name: "Elena Vasquez",
-    role: "Founder & CEO",
-    focus: "Product strategy",
-    initials: "EV",
-    accent: "from-sky-400 to-blue-700",
-  },
-  {
-    name: "Rahul Mehta",
-    role: "Chief Technology Officer",
-    focus: "Platform architecture",
-    initials: "RM",
-    accent: "from-indigo-400 to-violet-700",
-  },
-  {
-    name: "Nadia Haddad",
-    role: "Head of Design",
-    focus: "Design systems & motion",
-    initials: "NH",
-    accent: "from-fuchsia-400 to-purple-700",
-  },
-  {
-    name: "Tom Oduya",
-    role: "AI Lead",
-    focus: "Applied LLM systems",
-    initials: "TO",
-    accent: "from-cyan-300 to-teal-600",
-  },
-  {
-    name: "Clara Lindberg",
-    role: "Growth Director",
-    focus: "Performance & lifecycle",
-    initials: "CL",
-    accent: "from-violet-400 to-pink-600",
-  },
-  {
-    name: "Jonas Weber",
-    role: "Delivery Principal",
-    focus: "Sprint operations",
-    initials: "JW",
-    accent: "from-blue-400 to-cyan-600",
-  },
-];
-
-export type Post = {
-  title: string;
-  excerpt: string;
-  category: string;
-  date: string;
-  readingTime: string;
-  accent: string;
-};
-
-export const posts: Post[] = [
-  {
-    title: "Shipping LLM agents that survive contact with real users",
-    excerpt:
-      "Guardrails, eval harnesses and graceful human handoff — the unglamorous work that separates a demo from a dependable automation.",
-    category: "AI Automation",
-    date: "Sep 12, 2026",
-    readingTime: "9 min read",
-    accent: "from-cyan-400 to-indigo-600",
-  },
-  {
-    title: "Core Web Vitals as a conversion lever, not a vanity score",
-    excerpt:
-      "We instrumented six storefronts and tracked revenue per session against LCP. The correlation was stronger than anyone expected.",
-    category: "Engineering",
-    date: "Aug 28, 2026",
-    readingTime: "7 min read",
-    accent: "from-sky-400 to-blue-700",
-  },
-  {
-    title: "The growth stack we deploy in the first 30 days",
-    excerpt:
-      "The exact measurement, attribution and lifecycle setup we install before spending on acquisition — plus what we skip.",
-    category: "Digital Marketing",
-    date: "Aug 04, 2026",
-    readingTime: "6 min read",
-    accent: "from-violet-400 to-fuchsia-600",
-  },
-  {
-    title: "Design tokens that engineers actually use",
-    excerpt:
-      "A practical workflow for keeping Figma variables, Tailwind theme tokens and shipped components in a single source of truth.",
-    category: "Design Systems",
-    date: "Jul 19, 2026",
-    readingTime: "5 min read",
-    accent: "from-purple-400 to-pink-600",
+    stack: ["Next.js", "TypeScript", "MySQL"],
+    visual: "calendar",
+    accent: ["#f472b6", "#db2777"],
   },
 ];
 
 /** Clients we have delivered for, with the work they hired us for. */
 export const clientLogos: { name: string; note: string }[] = [
-  { name: "SRM Sales and Service", note: "Billing systems" },
-  { name: "Royal Samsons", note: "Job cards & staff management" },
-  { name: "First Junction", note: "Service billing" },
+  { name: "SRM Electronics", note: "Billing software" },
+  { name: "DHT", note: "Recharge billing & maintenance" },
+  { name: "Royal", note: "Job cards & staff management" },
+  { name: "Balaji Crackers", note: "Online store" },
+  { name: "Genziio", note: "Billing & inventory" },
+  { name: "Super Cakes", note: "Billing & inventory" },
+];
+
+/**
+ * Facts derived from the shipped work above.
+ * Counters and structured data read from here, so the numbers on the page
+ * can never contradict the case studies.
+ */
+export const siteFacts = {
+  projectCount: projects.length,
+  clientCount: clientLogos.length,
+  serviceCount: services.length,
+};
+
+/** Animated counters in the "Why us" strip. */
+export const stats: Stat[] = [
+  {
+    value: siteFacts.projectCount,
+    suffix: "",
+    label: "Projects delivered",
+    hint: "billing, inventory and online store software",
+  },
+  {
+    value: siteFacts.clientCount,
+    suffix: "",
+    label: "Client businesses",
+    hint: "shops and small companies in Tamil Nadu",
+  },
 ];
 
 export const navLinks = [
-  { label: "Services", href: "#services" },
+  { label: "What we do", href: "#services" },
+  { label: "Our work", href: "#work" },
+  { label: "How it works", href: "#process" },
   { label: "Why us", href: "#why-us" },
-  { label: "Process", href: "#process" },
-  { label: "Work", href: "#work" },
-  { label: "AI", href: "#ai-automation" },
-  { label: "Insights", href: "#insights" },
 ];
 
 /**
@@ -507,21 +340,4 @@ export const contactChannels: ContactChannel[] = [
   { label: "Instagram", value: company.instagramHandle, href: company.instagram, external: true },
   { label: "LinkedIn", value: company.linkedinLabel, href: company.linkedin, external: true },
   { label: "Location", value: company.location, href: "#contact" },
-];
-
-export type AutomationNode = {
-  id: string;
-  label: string;
-  detail: string;
-  icon: "inbox" | "sparkles" | "brain" | "shield" | "zap" | "chart";
-};
-
-/** Nodes of the animated AI workflow diagram in the spotlight section. */
-export const automationFlow: AutomationNode[] = [
-  { id: "intake", label: "Capture", detail: "Email, forms, tickets, docs", icon: "inbox" },
-  { id: "parse", label: "Understand", detail: "LLM extraction & intent", icon: "sparkles" },
-  { id: "reason", label: "Decide", detail: "RAG over your knowledge", icon: "brain" },
-  { id: "guard", label: "Guardrail", detail: "Policy + confidence checks", icon: "shield" },
-  { id: "act", label: "Act", detail: "Write to CRM, ERP, Slack", icon: "zap" },
-  { id: "learn", label: "Improve", detail: "Eval loops & fine-tuning", icon: "chart" },
 ];

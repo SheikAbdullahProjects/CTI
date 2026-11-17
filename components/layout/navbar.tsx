@@ -129,7 +129,7 @@ export function Navbar() {
                 className="hidden px-5 py-2.5 text-sm sm:inline-flex"
                 icon={<ArrowUpRight className="size-4" />}
               >
-                Start a project
+                Talk to us
               </MagneticButton>
               <button
                 type="button"
@@ -202,7 +202,7 @@ export function Navbar() {
                   className="w-full"
                   icon={<ArrowUpRight className="size-4" />}
                 >
-                  Start a project
+                  Talk to us
                 </MagneticButton>
                 <div className="text-muted flex items-center justify-between text-sm">
                   <a

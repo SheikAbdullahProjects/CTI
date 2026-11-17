@@ -158,12 +158,12 @@ function InvoiceArt({ from, to }: { from: string; to: string }) {
   );
 }
 
-/** Week grid of booked slots — for appointment-booking builds. */
+/** Week grid of booked orders — for shop and advance-order builds. */
 function CalendarArt({ from, to }: { from: string; to: string }) {
   const days = ["M", "T", "W", "T", "F", "S", "S"];
   const booked = new Set([2, 3, 6, 9, 10, 13, 17, 18, 21, 24, 27]);
   return (
-    <Frame label="Appointments">
+    <Frame label="Order calendar">
       <div className="flex flex-1 flex-col gap-2">
         <div className="grid grid-cols-7 gap-1">
           {days.map((day, index) => (
@@ -192,9 +192,9 @@ function CalendarArt({ from, to }: { from: string; to: string }) {
           })}
         </div>
         <div className="glass flex items-center justify-between gap-2 rounded-lg px-2 py-1.5">
-          <span className="text-fg/70 text-[0.55rem] font-medium">Therapist 2 · 11 booked</span>
+          <span className="text-fg/70 text-[0.55rem] font-medium">Today · 11 orders</span>
           <span className="text-[0.55rem] font-semibold" style={{ color: to }}>
-            Deposit paid
+            Advance paid
           </span>
         </div>
       </div>

@@ -1,28 +1,22 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Play, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Play } from "lucide-react";
 import { AiOrb } from "@/components/visuals/ai-orb";
 import { AuroraBackground } from "@/components/ui/aurora";
 import { MagneticButton } from "@/components/ui/buttons";
-import { Stars } from "@/components/ui/stars";
-import { SplitText, Typewriter } from "@/components/ui/text";
+import { SplitText } from "@/components/ui/text";
 import { siteFacts } from "@/lib/content";
 
-const HERO_PHRASES = [
-  "web platforms that convert.",
-  "mobile apps users love.",
-  "growth engines that compound.",
-  "AI automations that never sleep.",
+// Counts come straight from the shipped work, so the hero can never claim
+// more than the case studies can back up.
+const HERO_STATS = [
+  { value: String(siteFacts.projectCount), label: "projects delivered" },
+  { value: String(siteFacts.clientCount), label: "client businesses" },
+  { value: String(siteFacts.serviceCount), label: "services" },
 ];
 
-// Counts come straight from the shipped work and published reviews, so the
-// hero can never claim more than the case studies and quotes can back up.
-const HERO_STATS = [
-  { value: String(siteFacts.projectCount), label: "projects shipped" },
-  { value: String(siteFacts.reviewCount), label: "client reviews" },
-  { value: String(siteFacts.serviceCount), label: "service lines" },
-];
+const HERO_PROMISES = ["GST-ready bills", "Staff training included", "Support after launch"];
 
 export function Hero() {
   return (
@@ -44,14 +38,14 @@ export function Hero() {
               <span className="absolute size-2 animate-ping rounded-full bg-emerald-400/70" />
             </span>
             <span className="text-muted text-xs font-medium tracking-wide sm:text-[0.8rem]">
-              2 build slots open for Q4 2026 · Pudukkottai, Tamil Nadu & remote
+              Open for new projects · Pudukkottai, Tamil Nadu & remote
             </span>
           </motion.div>
 
           <SplitText
             as="h1"
-            text="Engineering the web, app and AI systems modern teams scale on."
-            highlight={["AI", "scale"]}
+            text="Simple software for billing, stock and online selling."
+            highlight={["billing", "online"]}
             className="text-[2.35rem] leading-[1.05] font-semibold sm:text-5xl lg:text-[3.6rem] lg:leading-[1.03]"
           />
 
@@ -61,9 +55,8 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="text-muted max-w-xl text-base leading-relaxed sm:text-lg"
           >
-            Cloudive Tech Innovation is the product partner behind{" "}
-            {/* wraps naturally on narrow screens instead of clipping mid-word */}
-            <Typewriter phrases={HERO_PHRASES} />
+            We build billing, inventory and online store software for shops and small businesses — built
+            around how your shop already works, then taught to your staff and supported after launch.
           </motion.p>
 
           <motion.div
@@ -72,32 +65,29 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-wrap items-center gap-3"
           >
-            <MagneticButton href="#contact" icon={<ArrowRight className="size-4" />}>
-              Start a project
-            </MagneticButton>
-            <MagneticButton href="#work" variant="outline" icon={<Play className="size-3.5" />}>
+            <MagneticButton href="#work" icon={<ArrowRight className="size-4" />}>
               See our work
+            </MagneticButton>
+            <MagneticButton href="#contact" variant="outline" icon={<Play className="size-3.5" />}>
+              Talk to us
             </MagneticButton>
           </motion.div>
 
-          <motion.div
+          <motion.ul
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.85 }}
-            className="border-border/70 flex flex-wrap items-center gap-x-6 gap-y-4 border-t pt-6"
+            className="border-border/70 flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-6"
           >
-            <div className="flex items-center gap-3">
-              <Stars rating={siteFacts.averageRating} showValue={false} />
-              <span className="text-muted text-xs sm:text-sm">
-                <span className="text-fg font-semibold">{siteFacts.averageRating.toFixed(1)}/5</span> from{" "}
-                {siteFacts.reviewCount} client reviews
-              </span>
-            </div>
-            <div className="hidden items-center gap-2 sm:flex">
-              <Sparkles className="text-brand-3 size-4" />
-              <span className="text-muted text-xs sm:text-sm">SOC 2 aligned delivery process</span>
-            </div>
-          </motion.div>
+            {HERO_PROMISES.map((promise) => (
+              <li key={promise} className="text-muted flex items-center gap-2 text-xs sm:text-sm">
+                <span className="grid size-5 place-items-center rounded-full bg-emerald-400/15 text-emerald-400">
+                  <Check className="size-3" strokeWidth={3} />
+                </span>
+                {promise}
+              </li>
+            ))}
+          </motion.ul>
 
           <dl className="grid w-full grid-cols-3 gap-4 pt-2">
             {HERO_STATS.map((stat, index) => (

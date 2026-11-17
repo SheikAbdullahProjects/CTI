@@ -1,6 +1,6 @@
 "use client";
 
-import { Bot, CalendarClock, Gauge, LifeBuoy, PenTool, ShieldCheck, type LucideIcon } from "lucide-react";
+import { CalendarClock, LifeBuoy, PenTool, ShieldCheck, type LucideIcon } from "lucide-react";
 import { Counter } from "@/components/ui/counter";
 import { SectionHeading, StaggerGroup, StaggerItem, Reveal } from "@/components/ui/reveal";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
@@ -9,33 +9,23 @@ import { stats } from "@/lib/content";
 const reasons: { icon: LucideIcon; title: string; copy: string }[] = [
   {
     icon: ShieldCheck,
-    title: "Senior-only pods",
-    copy: "The people in your kickoff call are the people writing the code. No junior hand-offs, no account managers relaying messages.",
+    title: "One page, plain words",
+    copy: "What the software will do, how long it takes and the price — written so you can decide without a technical person in the room.",
   },
   {
     icon: CalendarClock,
-    title: "Two-week rhythm",
-    copy: "Every sprint ends with a working demo and a written update — so you always know what shipped and what is next.",
+    title: "A demo every week",
+    copy: "You see the software working while it is still being built, so you can correct anything before handover.",
   },
   {
     icon: PenTool,
-    title: "Design and code, one room",
-    copy: "Designers and engineers share the same design tokens, so what gets approved in Figma is what lands in production.",
-  },
-  {
-    icon: Bot,
-    title: "AI-first leverage",
-    copy: "We default to automation: internal tooling, QA, content and ops all get an AI assist before we add headcount.",
-  },
-  {
-    icon: Gauge,
-    title: "Performance in the contract",
-    copy: "Core Web Vitals, accessibility and test coverage targets are agreed up front and enforced in the CI pipeline.",
+    title: "Your staff are trained",
+    copy: "We enter your items, set up logins for your team and sit with them until they can bill without help.",
   },
   {
     icon: LifeBuoy,
-    title: "Post-launch partnership",
-    copy: "Launch is the midpoint. We stay on with observability, experimentation and a prioritised automation backlog.",
+    title: "Help after launch",
+    copy: "Something breaks or needs a small change? Message us on WhatsApp and we fix it — no ticket system to fight with.",
   },
 ];
 
@@ -44,14 +34,14 @@ export function WhyChooseUs() {
     <section id="why-us" className="section-pad relative scroll-mt-24">
       <div className="container-x flex flex-col gap-14">
         <SectionHeading
-          eyebrow="Why Cloudive"
-          title="An engineering partner,"
-          highlight="not another vendor"
-          description="We measure success the way you do: shipped software, compounding growth and hours handed back to your team."
+          eyebrow="Why work with us"
+          title="You deal with the person"
+          highlight="who builds it"
+          description="No account managers, no call centres. The same small team talks to you, builds the software and answers when you call."
         />
 
         <Reveal>
-          <dl className="glass grid gap-6 rounded-4xl p-7 sm:grid-cols-3 lg:divide-x lg:divide-[var(--border)]">
+          <dl className="glass grid gap-6 rounded-4xl p-7 sm:grid-cols-2 sm:divide-x sm:divide-[var(--border)]">
             {stats.map((stat) => (
               <div key={stat.label} className="flex flex-col items-center gap-1.5 px-2 text-center lg:px-6">
                 <dt className="text-gradient text-3xl font-semibold sm:text-4xl">
@@ -64,7 +54,7 @@ export function WhyChooseUs() {
           </dl>
         </Reveal>
 
-        <StaggerGroup className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <StaggerGroup className="grid gap-5 sm:grid-cols-2">
           {reasons.map((reason) => (
             <StaggerItem key={reason.title} className="h-full">
               <SpotlightCard className="flex h-full flex-col gap-4 p-6">
