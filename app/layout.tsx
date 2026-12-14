@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { BackToTop } from "@/components/layout/back-to-top";
 import { Footer } from "@/components/layout/footer";
@@ -177,6 +178,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${display.variable} h-full antialiased`}
     >
       <body className="bg-bg text-fg flex min-h-full flex-col">
+        {/* Google Tag Manager — container GTM-W5QL3DCS. The dataLayer stub runs
+            before the container loads, so early page views are not missed. */}
+        <Script id="gtm-init" strategy="beforeInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+        <Script
+          id="gtm"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-W5QL3DCS"
+          strategy="afterInteractive"
+        />
         <script
           type="application/ld+json"
           // Structured data is static and trusted; safe to inline.
