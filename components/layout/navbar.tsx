@@ -42,13 +42,20 @@ export function Navbar() {
     };
   }, []);
 
+  /** Close the sheet and drop focus from any link inside it (avoids hidden-focus). */
+  const closeMenu = useCallback(() => {
+    const focused = document.activeElement;
+    if (focused instanceof HTMLElement && focused.closest("aside")) focused.blur();
+    setOpen(false);
+  }, []);
+
   /** Smoothly scroll to a section. */
   const goTo = useCallback(
     (href: string) => {
-      setOpen(false);
+      closeMenu();
       scroll.scrollToHash(href);
     },
-    [scroll],
+    [closeMenu, scroll],
   );
 
   // Highlight the section currently filling the middle of the viewport.
@@ -159,7 +166,7 @@ export function Navbar() {
 
       {/* mobile slide-in sheet */}
       <div
-        onClick={() => setOpen(false)}
+        onClick={closeMenu}
         aria-hidden
         className={cn(
           "fixed inset-0 z-40 bg-black/50 backdrop-blur-sm transition-opacity duration-300 lg:hidden",
@@ -168,7 +175,7 @@ export function Navbar() {
       />
       <aside
         aria-label="Mobile navigation"
-        aria-hidden={!open}
+        inert={!open}
         className={cn(
           "panel-glass fixed top-0 right-0 z-50 flex h-dvh w-[82vw] max-w-sm flex-col gap-6 p-6 pt-20 transition-transform duration-300 ease-out lg:hidden",
           open ? "translate-x-0" : "invisible translate-x-full",
