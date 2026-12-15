@@ -1,56 +1,63 @@
 /**
  * Single source of truth for site copy and structured data.
- * Keeping content here makes sections purely presentational and easy to re-theme.
  *
- * The site is written for shop owners and small business clients, so copy stays
- * plain: what we build, what it does for them, what it costs them to get started.
+ * Written for shop owners and small business clients: plain words for what we
+ * do, what it costs to start and what happens after launch.
  */
 
-export type ServiceKind = "billing" | "ecommerce" | "operations";
+export type ProjectCategory = "billing" | "ecommerce" | "operations" | "booking";
 
 export type Service = {
-  id: ServiceKind;
+  id: "web" | "ads" | "ai";
   title: string;
   tagline: string;
   description: string;
-  icon: "receipt" | "store" | "support";
+  icon: "web" | "ads" | "ai";
   bullets: string[];
   accent: string;
 };
 
 export const services: Service[] = [
   {
-    id: "billing",
-    title: "Billing & inventory software",
-    tagline: "For shops",
+    id: "web",
+    title: "Websites, apps & billing software",
+    tagline: "For shops & businesses",
     description:
-      "Software that runs your counter: make a bill in seconds, keep stock up to date, and see what sold today without opening a notebook.",
-    icon: "receipt",
+      "Business websites, online stores and custom software for billing, stock, appointments and staff — built around how your business works today.",
+    icon: "web",
     bullets: [
-      "GST invoices, quotations and print-outs",
-      "Item, price and stock management",
-      "Part payments and customer balances",
+      "Business websites & online stores",
+      "Billing, stock & booking software",
+      "Staff logins, roles and reports",
     ],
     accent: "from-sky-400 to-blue-600",
   },
   {
-    id: "ecommerce",
-    title: "Websites & online stores",
-    tagline: "For selling online",
+    id: "ads",
+    title: "Google & Meta performance ads",
+    tagline: "More leads & sales",
     description:
-      "A simple, fast website for your business or an online store your customers can order from on their phone.",
-    icon: "store",
-    bullets: ["Business website with your contact details", "Online store with cart and checkout", "Easy admin to add products and prices"],
+      "Performance marketing for businesses that want more enquiries and orders. We plan the ads, track every lead and report the numbers that matter each month.",
+    icon: "ads",
+    bullets: [
+      "Google Search & Performance Max ads",
+      "Facebook & Instagram ads (Meta)",
+      "Tracking, landing pages & monthly reports",
+    ],
     accent: "from-violet-400 to-fuchsia-600",
   },
   {
-    id: "operations",
-    title: "Staff & job tracking",
-    tagline: "For daily work",
+    id: "ai",
+    title: "AI automation",
+    tagline: "Less repeat work",
     description:
-      "Track every job, repair or service from entry to completion, so nothing is forgotten and every staff member knows what to do next.",
-    icon: "support",
-    bullets: ["Job cards and status updates", "Staff logins and roles", "Attendance and workload at a glance"],
+      "Simple automation for the repeat work: replying to common customer questions, collecting enquiries in one place and sending reminders on time.",
+    icon: "ai",
+    bullets: [
+      "WhatsApp & enquiry auto-replies",
+      "Leads collected into Google Sheets",
+      "Automatic reminders & daily reports",
+    ],
     accent: "from-cyan-300 to-indigo-600",
   },
 ];
@@ -76,7 +83,7 @@ export const processSteps: ProcessStep[] = [
     step: "01",
     title: "Talk",
     description:
-      "A short call or WhatsApp chat about your shop: what you sell, how billing works today and what you want to stop doing on paper.",
+      "A short call or WhatsApp chat about your business: what you sell, where you lose time or leads, and what you want to fix first.",
     duration: "Day 1",
     deliverables: ["Short call", "Clear list of what you need"],
   },
@@ -84,36 +91,36 @@ export const processSteps: ProcessStep[] = [
     step: "02",
     title: "Plan",
     description:
-      "We send one page: exactly what the software will do, how long it will take and the price. You approve before we start.",
+      "We send one page: exactly what we will do, how long it will take and the price. You approve before we start.",
     duration: "Day 2–3",
     deliverables: ["Fixed price", "Timeline"],
   },
   {
     step: "03",
-    title: "Build",
+    title: "Build & launch",
     description:
-      "We build it and show you a working demo each week, so you can correct anything while it is still easy to change.",
-    duration: "2–6 weeks",
-    deliverables: ["Weekly demo", "Your feedback added"],
+      "We build the software, set up the ad campaigns or wire the automation, and show you progress every week so you can correct anything early.",
+    duration: "1–6 weeks",
+    deliverables: ["Weekly demo or report", "Your feedback added"],
   },
   {
     step: "04",
-    title: "Handover",
+    title: "Handover & support",
     description:
-      "We install it, enter your items and staff, train your team on it, and stay reachable for questions after launch.",
+      "We train your team, hand over all logins, and stay reachable after launch. Ad accounts and automation stay in your name.",
     duration: "After launch",
-    deliverables: ["Staff training", "Support after launch"],
+    deliverables: ["Training & handover", "Support after launch"],
   },
 ];
 
 export type Project = {
   id: string;
   title: string;
-  /** Who it was built for. */
+  /** Client name shown on the card. */
   client?: string;
   /** Shown where a client name would sit (e.g. "Billing · electronics shop"). */
   metaLabel: string;
-  category: ServiceKind;
+  category: ProjectCategory;
   categoryLabel: string;
   summary: string;
   year?: string;
@@ -122,7 +129,7 @@ export type Project = {
   /** What the build actually does; always shown. */
   features: string[];
   stack: string[];
-  visual: "dashboard" | "invoice" | "calendar" | "commerce" | "funnel" | "agent" | "mesh" | "app";
+  visual: "dashboard" | "invoice" | "calendar" | "commerce" | "mesh" | "app" | "booking";
   accent: [string, string];
 };
 
@@ -241,6 +248,25 @@ export const projects: Project[] = [
     visual: "calendar",
     accent: ["#f472b6", "#db2777"],
   },
+  {
+    id: "mayov-spa",
+    client: "Mayov",
+    title: "Spa booking, billing & staff",
+    metaLabel: "Booking · spa and salon",
+    category: "booking",
+    categoryLabel: "Booking software",
+    summary:
+      "Spa management software: customers book appointments, the front desk sees today's schedule at a glance, bills are made at checkout, and staff see their own appointments, attendance and duties.",
+    features: [
+      "Appointment booking",
+      "Today's schedule view",
+      "Billing and part payments",
+      "Staff logins, roles and attendance",
+    ],
+    stack: ["Next.js", "TypeScript", "MySQL"],
+    visual: "booking",
+    accent: ["#2dd4bf", "#0ea5e9"],
+  },
 ];
 
 /** Clients we have delivered for, with the work they hired us for. */
@@ -251,32 +277,31 @@ export const clientLogos: { name: string; note: string }[] = [
   { name: "Balaji Crackers", note: "Online store" },
   { name: "Genziio", note: "Billing & inventory" },
   { name: "Super Cakes", note: "Billing & inventory" },
+  { name: "Mayov", note: "Spa booking & billing" },
 ];
 
-/**
- * Facts derived from the shipped work above.
- * Counters and structured data read from here, so the numbers on the page
- * can never contradict the case studies.
- */
+/** Businesses currently running Google / Meta ad campaigns with us. */
+export const marketingClientCount = 10;
+
 export const siteFacts = {
   projectCount: projects.length,
   clientCount: clientLogos.length,
   serviceCount: services.length,
+  marketingClientCount,
 };
 
-/** Animated counters in the "Why us" strip. */
 export const stats: Stat[] = [
   {
     value: siteFacts.projectCount,
     suffix: "",
-    label: "Projects delivered",
-    hint: "billing, inventory and online store software",
+    label: "Web & app projects delivered",
+    hint: "billing, stock, booking and online stores",
   },
   {
-    value: siteFacts.clientCount,
-    suffix: "",
-    label: "Client businesses",
-    hint: "shops and small companies in Tamil Nadu",
+    value: siteFacts.marketingClientCount,
+    suffix: "+",
+    label: "Businesses run ads with us",
+    hint: "Google and Meta performance campaigns",
   },
 ];
 
@@ -284,7 +309,43 @@ export const navLinks = [
   { label: "What we do", href: "#services" },
   { label: "Our work", href: "#work" },
   { label: "How it works", href: "#process" },
-  { label: "Why us", href: "#why-us" },
+  { label: "Questions", href: "#faq" },
+];
+
+export type Faq = { question: string; answer: string };
+
+/** Short answers shown on the page and fed to Google as FAQ structured data. */
+export const faqs: Faq[] = [
+  {
+    question: "What services does Cloudive Tech Innovation offer?",
+    answer:
+      "We provide three services: web and app development (websites, online stores, billing, stock, booking and staff software), social media performance marketing on Google Ads and Meta (Facebook and Instagram) ads, and AI automation for repeat tasks like replies and reminders.",
+  },
+  {
+    question: "How much does a website or billing software cost?",
+    answer:
+      "It depends on what you need, so we send one page with a fixed price before any work starts. Small business websites usually cost less, and larger software with billing, stock and staff logins costs more. There are no hidden charges after you approve the price.",
+  },
+  {
+    question: "Do you run Google Ads and Meta ads?",
+    answer:
+      "Yes. We manage Google Search, Performance Max and Meta (Facebook and Instagram) ad campaigns for 10+ businesses. We handle campaign setup, ad creatives with your approval, conversion tracking, landing pages and a simple monthly report.",
+  },
+  {
+    question: "How long does it take to build software or launch ads?",
+    answer:
+      "Most billing, inventory, booking and job-card software is ready in 2 to 6 weeks, depending on how much you want in the first version. A website can be ready in 1 to 2 weeks. Ad campaigns usually go live within 3 to 5 working days after we agree the plan.",
+  },
+  {
+    question: "Do you work with businesses outside Tamil Nadu?",
+    answer:
+      "Yes. We are based in Pudukkottai, Tamil Nadu and work with clients across India. Calls, demos and support all happen over phone, WhatsApp and video calls, so location is not a problem.",
+  },
+  {
+    question: "What happens after launch?",
+    answer:
+      "We train your staff, hand over all logins and accounts, and stay reachable on WhatsApp for questions and small changes. Ad accounts and automation tools stay in your name, so you keep full control.",
+  },
 ];
 
 /**
@@ -303,6 +364,9 @@ export const company = {
   phoneRaw: "+91-80720-64677",
   /** wa.me needs the number with no plus or spaces. */
   whatsapp: "https://wa.me/918072064677",
+  whatsappEnquiry:
+    "https://wa.me/918072064677?text=" +
+    encodeURIComponent("Hi Cloudive, I would like to know about your services."),
   location: "Pudukkottai, Tamil Nadu, India",
   locality: "Pudukkottai",
   region: "Tamil Nadu",
@@ -331,12 +395,17 @@ export type ContactChannel = {
 
 export const contactChannels: ContactChannel[] = [
   {
+    label: "WhatsApp",
+    value: company.phoneDisplay,
+    href: company.whatsappEnquiry,
+    external: true,
+  },
+  { label: "Phone", value: company.phoneDisplay, href: company.phoneHref },
+  {
     label: "Email",
     value: company.email,
     href: `mailto:${company.email}`,
   },
-  { label: "Phone", value: company.phoneDisplay, href: company.phoneHref },
-  { label: "WhatsApp", value: company.phoneDisplay, href: company.whatsapp, external: true },
   { label: "Instagram", value: company.instagramHandle, href: company.instagram, external: true },
   { label: "LinkedIn", value: company.linkedinLabel, href: company.linkedin, external: true },
   { label: "Location", value: company.location, href: "#contact" },

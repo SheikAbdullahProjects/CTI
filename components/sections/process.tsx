@@ -1,14 +1,11 @@
-"use client";
-
 import { Check } from "lucide-react";
-import { Reveal, SectionHeading, StaggerGroup, StaggerItem } from "@/components/ui/reveal";
+import { SectionHeading, StaggerGroup, StaggerItem } from "@/components/ui/reveal";
 import { processSteps } from "@/lib/content";
 
 /**
  * How we work.
  *
  * Four short steps shown as plain cards: what happens, when, and what you get.
- * No pinned scroll or horizontal track — the whole process is readable at once.
  */
 export function Process() {
   return (
@@ -18,7 +15,7 @@ export function Process() {
           eyebrow="How it works"
           title="Four simple steps,"
           highlight="no surprises"
-          description="You approve the price before we start, you see demos while we build, and your staff are trained before we hand over."
+          description="You approve the price before we start, you see progress every week, and everything is handed over in your name."
         />
 
         <StaggerGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -48,12 +45,10 @@ export function Process() {
           ))}
         </StaggerGroup>
 
-        <Reveal delay={0.1}>
-          <p className="text-muted text-center text-sm">
-            Most billing and inventory projects are ready in{" "}
-            <span className="text-fg font-medium">2–6 weeks</span>, depending on how much you want in the first version.
-          </p>
-        </Reveal>
+        <p className="text-muted text-center text-sm">
+          Most billing and inventory projects are ready in <span className="text-fg font-medium">2–6 weeks</span>,
+          depending on how much you want in the first version. Ad campaigns usually go live in about a week.
+        </p>
       </div>
     </section>
   );

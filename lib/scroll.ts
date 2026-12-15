@@ -1,24 +1,16 @@
-import type Lenis from "lenis";
-
 /**
- * Imperative scroll API.
+ * Imperative scroll API — uses the browser's own smooth scrolling.
  *
- * Lenis is created inside an effect, so exposing the raw instance through React
- * state would mean a cascading render on every mount. Instead the instance is
- * registered here and every call site talks to this stable facade, which also
- * carries a native fallback for reduced-motion, SSR and Lenis-less renders.
+ * No scroll library runs on this site: native scrolling is the fastest and
+ * cheapest option, and it works the same on low-end phones.
  */
 export type ScrollTarget = number | HTMLElement | string;
 
 export type ScrollOptions = { offset?: number; duration?: number };
 
-let instance: Lenis | null = null;
-
-export function setLenisInstance(next: Lenis | null) {
-  instance = next;
+function prefersReducedMotion() {
+  return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
-
-export const isSmoothScrollActive = () => instance !== null;
 
 /** True while an overlay (mobile sheet, case-study modal) holds the scroll lock. */
 function isScrollLocked() {
@@ -27,32 +19,22 @@ function isScrollLocked() {
 
 /** Absolute document-space Y for a target, accounting for the current scroll. */
 function resolveTop(target: ScrollTarget, offset: number): number | null {
-  if (typeof target === "number") return target + offset;
+  if (typeof target === "number") return Math.max(0, target + offset);
 
   const element = target instanceof HTMLElement ? target : document.querySelector<HTMLElement>(target);
   if (!element) return null;
 
-  return element.getBoundingClientRect().top + window.scrollY + offset;
+  return Math.max(0, element.getBoundingClientRect().top + window.scrollY + offset);
 }
 
-const LOCK_RETRY_MS = 120;
+const LOCK_RETRY_MS = 80;
 const LOCK_MAX_ATTEMPTS = 8;
 
-/**
- * Scroll to a target, retrying briefly while an overlay still holds the lock.
- *
- * Two details matter here:
- *  - Overlays stop Lenis while open, and Lenis ignores `scrollTo` unless
- *    `force` is set — otherwise closing the mobile sheet would swallow the
- *    navigation click that closed it.
- *  - The page is also scroll-locked at the browser level (`overflow: hidden`),
- *    which clamps scrolling, so we wait for the lock to clear before starting.
- *
- * Lenis receives an absolute pixel offset rather than an element: its element
- * path reads the instance's own scroll value, which drifts from the browser's
- * while a lock is active and lands the page past the intended section.
- */
 function performScroll(target: ScrollTarget, options: ScrollOptions | undefined, attempt: number) {
+  if (typeof document === "undefined") return;
+
+  // Overlays lock the page with `overflow: hidden`; wait for the lock to clear
+  // (e.g. when a click closes the mobile sheet and goes to a section).
   if (isScrollLocked() && attempt < LOCK_MAX_ATTEMPTS) {
     window.setTimeout(() => performScroll(target, options, attempt + 1), LOCK_RETRY_MS);
     return;
@@ -61,37 +43,30 @@ function performScroll(target: ScrollTarget, options: ScrollOptions | undefined,
   const top = resolveTop(target, options?.offset ?? 0);
   if (top === null) return;
 
-  if (instance) {
-    instance.scrollTo(top, { duration: options?.duration ?? 1.2, force: true });
-    return;
-  }
-
-  window.scrollTo({ top, behavior: options?.duration === 0 ? "auto" : "smooth" });
+  window.scrollTo({
+    top,
+    behavior: options?.duration === 0 || prefersReducedMotion() ? "auto" : "smooth",
+  });
 }
 
 export const scrollApi = {
-  /** Scroll to a pixel offset, element or selector — through Lenis when available. */
   scrollTo(target: ScrollTarget, options?: ScrollOptions) {
     performScroll(target, options, 0);
   },
 
   scrollToHash(hash: string, offset = -84) {
-    scrollApi.scrollTo(hash, { offset, duration: 1.25 });
+    scrollApi.scrollTo(hash, { offset });
   },
 
   backToTop() {
-    scrollApi.scrollTo(0, { duration: 1.4 });
+    scrollApi.scrollTo(0);
   },
 
-  /** Pause scrolling (while a modal or the mobile sheet is open). */
-  stop() {
-    instance?.stop();
-  },
+  /** Kept for overlays that pause page scroll. Native scroll needs no pause. */
+  stop() {},
 
-  /** Resume scrolling. */
-  start() {
-    instance?.start();
-  },
+  /** Kept for overlays that resume page scroll. */
+  start() {},
 };
 
 export type ScrollApi = typeof scrollApi;

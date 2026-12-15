@@ -4,9 +4,8 @@ import type { Project } from "@/lib/content";
 /**
  * Case-study artwork generated from the project's accent pair.
  *
- * Deliberately asset-free: every card renders a distinct abstract UI
- * composition in SVG/CSS so the grid always looks intentional (and never
- * shows a broken image), while staying theme-aware and resolution independent.
+ * Deliberately asset-free: every card renders a distinct UI composition in
+ * SVG/CSS, so the grid loads fast and never shows a broken image.
  */
 export function ProjectVisual({
   kind,
@@ -33,10 +32,9 @@ export function ProjectVisual({
         {kind === "invoice" && <InvoiceArt from={from} to={to} />}
         {kind === "calendar" && <CalendarArt from={from} to={to} />}
         {kind === "commerce" && <CommerceArt from={from} to={to} />}
-        {kind === "funnel" && <FunnelArt from={from} to={to} />}
-        {kind === "agent" && <AgentArt from={from} to={to} />}
         {kind === "mesh" && <MeshArt from={from} to={to} />}
         {kind === "app" && <AppArt from={from} to={to} />}
+        {kind === "booking" && <BookingArt from={from} to={to} />}
       </div>
     </div>
   );
@@ -56,10 +54,11 @@ function Frame({ children, label }: { children: React.ReactNode; label: string }
   );
 }
 
+/** Recharge and dues overview — for DHT. */
 function DashboardArt({ from, to }: { from: string; to: string }) {
   const bars = [46, 68, 34, 82, 58, 74, 40];
   return (
-    <Frame label="Analytics">
+    <Frame label="Recharge & dues">
       <div className="flex flex-1 items-end gap-1.5">
         {bars.map((height, index) => (
           <span
@@ -73,19 +72,17 @@ function DashboardArt({ from, to }: { from: string; to: string }) {
           />
         ))}
       </div>
-      <svg viewBox="0 0 200 40" className="h-8 w-full" aria-hidden>
-        <path
-          d="M2 32 L30 24 L58 28 L86 12 L114 18 L142 6 L170 14 L198 4"
-          fill="none"
-          stroke={from}
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-      </svg>
+      <div className="glass flex items-center justify-between rounded-lg px-2 py-1.5">
+        <span className="text-fg/70 text-[0.55rem] font-medium">Today · 34 recharges</span>
+        <span className="text-[0.55rem] font-semibold" style={{ color: to }}>
+          ₹8,420
+        </span>
+      </div>
     </Frame>
   );
 }
 
+/** Online store grid — for Balaji Crackers. */
 function CommerceArt({ from, to }: { from: string; to: string }) {
   return (
     <Frame label="Storefront">
@@ -102,7 +99,7 @@ function CommerceArt({ from, to }: { from: string; to: string }) {
               className="mt-auto rounded-full px-1.5 py-0.5 text-[0.5rem] font-semibold text-white"
               style={{ background: color }}
             >
-              +{18 + index * 7}%
+              In stock
             </span>
           </div>
         ))}
@@ -111,7 +108,7 @@ function CommerceArt({ from, to }: { from: string; to: string }) {
   );
 }
 
-/** Bill with line items, tax split and a paid stamp — for billing builds. */
+/** Bill with line items, tax split and a paid stamp — for SRM Electronics. */
 function InvoiceArt({ from, to }: { from: string; to: string }) {
   const lines = [
     { label: "Counter sale · 4 items", value: "₹4,860" },
@@ -158,7 +155,7 @@ function InvoiceArt({ from, to }: { from: string; to: string }) {
   );
 }
 
-/** Week grid of booked orders — for shop and advance-order builds. */
+/** Week grid of booked orders — for Super Cakes. */
 function CalendarArt({ from, to }: { from: string; to: string }) {
   const days = ["M", "T", "W", "T", "F", "S", "S"];
   const booked = new Set([2, 3, 6, 9, 10, 13, 17, 18, 21, 24, 27]);
@@ -202,66 +199,13 @@ function CalendarArt({ from, to }: { from: string; to: string }) {
   );
 }
 
-function FunnelArt({ from, to }: { from: string; to: string }) {
-  const steps = [
-    { width: 100, label: "Sessions", value: "184k" },
-    { width: 76, label: "Signups", value: "21.4k" },
-    { width: 54, label: "Qualified", value: "6.2k" },
-    { width: 34, label: "Closed", value: "₹18L" },
-  ];
-  return (
-    <Frame label="Funnel">
-      <div className="flex flex-1 flex-col justify-center gap-2.5">
-        {steps.map((step, index) => (
-          <div key={step.label} className="flex items-center gap-2">
-            <span
-              className="flex h-6 items-center rounded-md px-2 text-[0.55rem] font-semibold text-white/95"
-              style={{
-                width: `${step.width}%`,
-                background: `linear-gradient(90deg, ${index < 2 ? from : to}, ${to}66)`,
-              }}
-            >
-              {step.label}
-            </span>
-            <span className="text-fg/70 text-[0.55rem] font-semibold tabular-nums">{step.value}</span>
-          </div>
-        ))}
-      </div>
-    </Frame>
-  );
-}
-
-function AgentArt({ from, to }: { from: string; to: string }) {
-  return (
-    <Frame label="Support agent">
-      <div className="flex flex-1 flex-col justify-center gap-2">
-        <div className="max-w-[80%] rounded-2xl rounded-bl-sm bg-white/8 px-3 py-2">
-          <span className="block h-1.5 w-24 rounded-full bg-white/30" />
-          <span className="mt-1.5 block h-1.5 w-16 rounded-full bg-white/20" />
-        </div>
-        <div
-          className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm px-3 py-2"
-          style={{ background: `linear-gradient(120deg, ${from}, ${to})` }}
-        >
-          <span className="block h-1.5 w-28 rounded-full bg-white/70" />
-          <span className="mt-1.5 block h-1.5 w-20 rounded-full bg-white/50" />
-          <span className="mt-1.5 block h-1.5 w-10 rounded-full bg-white/40" />
-        </div>
-        <div className="text-fg/70 mt-1 flex items-center gap-2 text-[0.55rem] font-semibold">
-          <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
-          72% auto-resolved · human handoff ready
-        </div>
-      </div>
-    </Frame>
-  );
-}
-
+/** Job card flow — for Royal. */
 function MeshArt({ from, to }: { from: string; to: string }) {
   const cols = 6;
   const rows = 4;
   return (
-    <Frame label="Pipeline">
-      <div className="relative flex-1 overflow-hidden rounded-xl bg-black/20">
+    <Frame label="Job cards">
+      <div className="relative flex flex-1 overflow-hidden rounded-xl bg-black/20">
         <svg viewBox="0 0 180 90" className="h-full w-full" aria-hidden>
           <defs>
             <linearGradient id={`mesh-${from.slice(1)}`} x1="0" y1="0" x2="1" y2="1">
@@ -300,36 +244,79 @@ function MeshArt({ from, to }: { from: string; to: string }) {
   );
 }
 
+/** Menswear stock rows — for Genziio. */
 function AppArt({ from, to }: { from: string; to: string }) {
   return (
-    <div className="flex h-full items-end justify-center gap-4">
-      <div className="glass-strong h-[92%] w-24 rounded-[1.25rem] border-white/15 p-2.5 shadow-2xl">
-        <span className="mx-auto mb-2 block h-1 w-6 rounded-full bg-white/30" />
-        <div className="flex flex-col gap-2">
-          {[0, 1, 2, 3].map((row) => (
-            <div
-              key={row}
-              className="flex items-center gap-1.5 rounded-lg px-1.5 py-1"
-              style={{ background: row === 1 ? `${from}33` : "rgba(255,255,255,0.05)" }}
+    <Frame label="Stock & billing">
+      <div className="flex flex-1 flex-col gap-2">
+        {[
+          { label: "Shirt · M · Blue", value: "14" },
+          { label: "Shirt · L · White", value: "9" },
+          { label: "Trousers · 32", value: "6" },
+        ].map((row, index) => (
+          <div
+            key={row.label}
+            className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5"
+            style={{ background: index === 1 ? `${from}33` : "rgba(255,255,255,0.05)" }}
+          >
+            <span className="flex items-center gap-1.5">
+              <span className="size-3 rounded-md" style={{ background: index % 2 ? to : from }} />
+              <span className="text-fg/75 text-[0.55rem] font-medium">{row.label}</span>
+            </span>
+            <span className="text-fg/85 text-[0.55rem] font-semibold tabular-nums">{row.value} left</span>
+          </div>
+        ))}
+        <div className="mt-auto flex items-center justify-between rounded-lg border-t border-white/10 pt-2">
+          <span className="text-fg/60 text-[0.55rem]">Today&apos;s sales</span>
+          <span className="text-[0.55rem] font-semibold" style={{ color: to }}>
+            ₹18,250
+          </span>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+/** Day schedule with booked slots — for Mayov spa. */
+function BookingArt({ from, to }: { from: string; to: string }) {
+  const slots = [
+    { time: "10:00", name: "Full body massage", staff: "Anita", status: "Done" },
+    { time: "11:30", name: "Head massage", staff: "Priya", status: "In chair" },
+    { time: "01:00", name: "Facial · gold", staff: "Anita", status: "Booked" },
+    { time: "03:30", name: "Hair spa", staff: "Kavya", status: "Booked" },
+  ];
+  return (
+    <Frame label="Appointments">
+      <div className="flex flex-1 flex-col gap-1.5">
+        {slots.map((slot, index) => (
+          <div
+            key={slot.time}
+            className="flex items-center gap-2 rounded-lg px-2 py-1.5"
+            style={{
+              background: index === 1 ? `${from}30` : "rgba(255,255,255,0.05)",
+              border: index === 1 ? `1px solid ${from}66` : "1px solid transparent",
+            }}
+          >
+            <span className="text-[0.55rem] font-bold tabular-nums" style={{ color: from }}>
+              {slot.time}
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col leading-tight">
+              <span className="text-fg/80 truncate text-[0.55rem] font-medium">{slot.name}</span>
+              <span className="text-fg/50 text-[0.5rem]">{slot.staff}</span>
+            </span>
+            <span
+              className="shrink-0 rounded-full px-1.5 py-0.5 text-[0.45rem] font-bold text-white"
+              style={{ background: index === 0 ? `${to}aa` : `linear-gradient(120deg, ${from}, ${to})` }}
             >
-              <span className="size-3 rounded-md" style={{ background: row % 2 ? to : from }} />
-              <span className="h-1 flex-1 rounded-full bg-white/25" />
-            </div>
-          ))}
-        </div>
-        <div
-          className="mt-3 grid h-7 place-items-center rounded-lg text-[0.5rem] font-bold text-white"
-          style={{ background: `linear-gradient(120deg, ${from}, ${to})` }}
-        >
-          SYNC
-        </div>
+              {slot.status}
+            </span>
+          </div>
+        ))}
       </div>
-      <div className="flex-1 pb-2">
-        <div className="glass flex items-center gap-2 rounded-xl px-2.5 py-2">
-          <span className="size-1.5 rounded-full bg-emerald-400" />
-          <span className="text-fg/70 text-[0.55rem] font-medium">Route optimized · offline ready</span>
-        </div>
+      <div className="text-fg/60 flex items-center justify-between text-[0.5rem]">
+        <span>Staff on duty · 4</span>
+        <span>Today · 9 bookings</span>
       </div>
-    </div>
+    </Frame>
   );
 }

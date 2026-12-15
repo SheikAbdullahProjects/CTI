@@ -1,18 +1,18 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, Clock, Mail, MapPin, MessageSquare, Phone, ShieldCheck } from "lucide-react";
-import { useMemo, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { MagneticButton } from "@/components/ui/buttons";
-import { Reveal, SectionHeading } from "@/components/ui/reveal";
+import { SectionHeading } from "@/components/ui/reveal";
 import { InstagramIcon, LinkedInIcon } from "@/components/ui/social-icons";
 import { company, contactChannels } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 const SERVICE_OPTIONS = [
-  "Billing software",
-  "Stock / inventory software",
   "Website or online store",
+  "Billing / stock / booking software",
+  "Google or Meta ads",
+  "AI automation",
   "Not sure yet",
 ];
 const BUDGET_OPTIONS = ["Under ₹20,000", "₹20,000 – ₹50,000", "₹50,000 – ₹1,00,000", "Not sure yet"];
@@ -94,206 +94,185 @@ export function Contact() {
           <SectionHeading
             align="left"
             eyebrow="Contact"
-            title="Tell us what your shop needs,"
+            title="Tell us what your business needs,"
             highlight="we will reply"
-            description="Write in plain words what you want to stop doing on paper. We will reply within one working day with what is possible and what it costs."
+            description="Write in plain words what you want to build, sell or automate. We will reply within one working day with what is possible and what it costs."
           />
 
-          <Reveal delay={0.1}>
-            <ul className="flex flex-col gap-3">
-              {contactChannels.map((channel) => {
-                const Icon = channelIcons[channel.label as keyof typeof channelIcons] ?? Mail;
-                return (
-                  <li key={channel.label}>
-                    <a
-                      href={channel.href}
-                      {...(channel.external
-                        ? { target: "_blank", rel: "noreferrer noopener" }
-                        : {})}
-                      className="group glass hover:border-border-strong flex items-center gap-4 rounded-2xl p-4 transition-colors"
-                    >
-                      <span className="from-brand/20 to-brand-2/20 text-brand-3 grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br">
-                        <Icon className="size-4" strokeWidth={1.7} />
-                      </span>
-                      <span className="flex min-w-0 flex-col">
-                        <span className="text-muted text-[0.68rem] font-medium tracking-[0.18em] uppercase">
-                          {channel.label}
-                        </span>
-                        {/* break-words, not truncate: the Gmail address is
-                            longer than the row is at phone widths. */}
-                        <span className="text-fg text-sm font-medium break-words">
-                          {channel.value}
-                        </span>
-                      </span>
-                      <ArrowRight className="text-muted ml-auto size-4 shrink-0 transition-transform duration-400 group-hover:translate-x-1" />
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </Reveal>
-
-          <Reveal delay={0.18}>
-            <div className="glass flex flex-col gap-4 rounded-3xl p-6">
-              <span className="text-muted text-[0.68rem] font-semibold tracking-[0.2em] uppercase">
-                What happens next
-              </span>
-              <ol className="flex flex-col gap-3">
-                {[
-                  "We read your message and reply within one working day.",
-                  "A short call to understand how your shop works today.",
-                  "One page with what it will do, the timeline and a fixed price.",
-                ].map((step, index) => (
-                  <li key={step} className="flex items-start gap-3 text-sm">
-                    <span className="gradient-brand mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-[0.62rem] font-bold text-white">
-                      {index + 1}
+          <ul className="flex flex-col gap-3">
+            {contactChannels.map((channel) => {
+              const Icon = channelIcons[channel.label as keyof typeof channelIcons] ?? Mail;
+              return (
+                <li key={channel.label}>
+                  <a
+                    href={channel.href}
+                    {...(channel.external
+                      ? { target: "_blank", rel: "noreferrer noopener" }
+                      : {})}
+                    className="group glass hover:border-border-strong flex items-center gap-4 rounded-2xl p-4 transition-colors"
+                  >
+                    <span className="from-brand/20 to-brand-2/20 text-brand-3 grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br">
+                      <Icon className="size-4" strokeWidth={1.7} />
                     </span>
-                    <span className="text-muted">{step}</span>
-                  </li>
-                ))}
-              </ol>
-              <div className="text-muted flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--border)] pt-4 text-xs">
-                <span className="flex items-center gap-1.5">
-                  <Clock className="size-3.5" /> Reply in about one working day
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <ShieldCheck className="size-3.5" /> Fixed price before we start
-                </span>
-              </div>
+                    <span className="flex min-w-0 flex-col">
+                      <span className="text-muted text-[0.68rem] font-medium tracking-[0.18em] uppercase">
+                        {channel.label}
+                      </span>
+                      {/* break-words, not truncate: the Gmail address is
+                          longer than the row is at phone widths. */}
+                      <span className="text-fg text-sm font-medium break-words">
+                        {channel.value}
+                      </span>
+                    </span>
+                    <ArrowRight className="text-muted ml-auto size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="glass flex flex-col gap-4 rounded-3xl p-6">
+            <span className="text-muted text-[0.68rem] font-semibold tracking-[0.2em] uppercase">
+              What happens next
+            </span>
+            <ol className="flex flex-col gap-3">
+              {[
+                "We read your message and reply within one working day.",
+                "A short call to understand how your business works today.",
+                "One page with what we will do, the timeline and a fixed price.",
+              ].map((step, index) => (
+                <li key={step} className="flex items-start gap-3 text-sm">
+                  <span className="gradient-brand mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-[0.62rem] font-bold text-white">
+                    {index + 1}
+                  </span>
+                  <span className="text-muted">{step}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="text-muted flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--border)] pt-4 text-xs">
+              <span className="flex items-center gap-1.5">
+                <Clock className="size-3.5" /> Reply in about one working day
+              </span>
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck className="size-3.5" /> Fixed price before we start
+              </span>
             </div>
-          </Reveal>
+          </div>
         </div>
 
         {/* right: form / success */}
-        <Reveal delay={0.12} y={30} className="min-w-0">
+        <div className="min-w-0">
           <div className="glass-strong relative overflow-hidden rounded-4xl p-6 sm:p-9">
             <div className="bg-grid absolute inset-0 opacity-30" aria-hidden />
             <div className="relative">
-              <AnimatePresence mode="wait">
-                {status === "success" ? (
-                  <SuccessPanel
-                    key="success"
-                    onReset={() => {
-                      setValues({ name: "", email: "", company: "", message: "", website: "" });
-                      setStatus("idle");
-                    }}
+              {status === "success" ? (
+                <SuccessPanel
+                  onReset={() => {
+                    setValues({ name: "", email: "", company: "", message: "", website: "" });
+                    setStatus("idle");
+                  }}
+                />
+              ) : (
+                <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+                  {/* Honeypot: off-canvas for humans, irresistible to bots.
+                      The API silently drops any submission that fills it. */}
+                  <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                    <label htmlFor="website">Website</label>
+                    <input
+                      id="website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={values.website}
+                      onChange={(event) => set("website")(event.target.value)}
+                    />
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <span className="from-brand/25 to-brand-2/25 text-brand-3 grid size-10 place-items-center rounded-xl bg-gradient-to-br">
+                      <MessageSquare className="size-4" strokeWidth={1.7} />
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-semibold">Tell us what you need</h3>
+                      <p className="text-muted text-xs">Takes about two minutes</p>
+                    </div>
+                  </div>
+
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <FloatingField
+                      id="name"
+                      label="Full name"
+                      value={values.name}
+                      onChange={set("name")}
+                      error={errors.name}
+                      autoComplete="name"
+                    />
+                    <FloatingField
+                      id="email"
+                      label="Email"
+                      type="email"
+                      value={values.email}
+                      onChange={set("email")}
+                      error={errors.email}
+                      autoComplete="email"
+                    />
+                  </div>
+
+                  <FloatingField
+                    id="company"
+                    label="Shop / company name"
+                    value={values.company}
+                    onChange={set("company")}
+                    autoComplete="organization"
                   />
-                ) : (
-                  <motion.form
-                    key="form"
-                    onSubmit={handleSubmit}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.35 }}
-                    noValidate
-                    className="flex flex-col gap-5"
-                  >
-                    {/* Honeypot: off-canvas for humans, irresistible to bots.
-                        The API silently drops any submission that fills it. */}
-                    <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-                      <label htmlFor="website">Website</label>
-                      <input
-                        id="website"
-                        name="website"
-                        type="text"
-                        tabIndex={-1}
-                        autoComplete="off"
-                        value={values.website}
-                        onChange={(event) => set("website")(event.target.value)}
-                      />
-                    </div>
 
-                    <div className="flex items-center gap-3">
-                      <span className="from-brand/25 to-brand-2/25 text-brand-3 grid size-10 place-items-center rounded-xl bg-gradient-to-br">
-                        <MessageSquare className="size-4" strokeWidth={1.7} />
-                      </span>
-                      <div>
-                        <h3 className="text-lg font-semibold">Tell us what you need</h3>
-                        <p className="text-muted text-xs">Takes about two minutes</p>
-                      </div>
-                    </div>
+                  <ChipGroup
+                    legend="What service do you need?"
+                    options={SERVICE_OPTIONS}
+                    value={service}
+                    onChange={setService}
+                  />
 
-                    <div className="grid gap-5 sm:grid-cols-2">
-                      <FloatingField
-                        id="name"
-                        label="Full name"
-                        value={values.name}
-                        onChange={set("name")}
-                        error={errors.name}
-                        autoComplete="name"
-                      />
-                      <FloatingField
-                        id="email"
-                        label="Email"
-                        type="email"
-                        value={values.email}
-                        onChange={set("email")}
-                        error={errors.email}
-                        autoComplete="email"
-                      />
-                    </div>
+                  <ChipGroup
+                    legend="Approximate budget"
+                    options={BUDGET_OPTIONS}
+                    value={budget}
+                    onChange={setBudget}
+                  />
 
-                    <FloatingField
-                      id="company"
-                      label="Shop / company name"
-                      value={values.company}
-                      onChange={set("company")}
-                      autoComplete="organization"
-                    />
+                  <FloatingField
+                    id="message"
+                    label="Tell us a little more"
+                    value={values.message}
+                    onChange={set("message")}
+                    error={errors.message}
+                    multiline
+                  />
 
-                    <ChipGroup
-                      legend="What do you need?"
-                      options={SERVICE_OPTIONS}
-                      value={service}
-                      onChange={setService}
-                    />
+                  {errors.form && (
+                    <p className="rounded-xl border border-rose-400/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+                      {errors.form}
+                    </p>
+                  )}
 
-                    <ChipGroup
-                      legend="Approximate budget"
-                      options={BUDGET_OPTIONS}
-                      value={budget}
-                      onChange={setBudget}
-                    />
-
-                    <FloatingField
-                      id="message"
-                      label="What do you need?"
-                      value={values.message}
-                      onChange={set("message")}
-                      error={errors.message}
-                      multiline
-                    />
-
-                    {errors.form && (
-                      <motion.p
-                        initial={{ opacity: 0, y: -6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="rounded-xl border border-rose-400/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
-                      >
-                        {errors.form}
-                      </motion.p>
-                    )}
-
-                    <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                      <p className="text-muted max-w-[15rem] text-xs leading-relaxed">
-                        We only use your details to reply. No lists, no sequences.
-                      </p>
-                      <MagneticButton
-                        type="submit"
-                        disabled={status === "submitting"}
-                        strength={0.14}
-                        icon={status === "submitting" ? undefined : <ArrowRight className="size-4" />}
-                      >
-                        {status === "submitting" ? "Sending…" : "Send message"}
-                      </MagneticButton>
-                    </div>
-                  </motion.form>
-                )}
-              </AnimatePresence>
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                    <p className="text-muted max-w-[15rem] text-xs leading-relaxed">
+                      We only use your details to reply. No lists, no sequences.
+                    </p>
+                    <MagneticButton
+                      type="submit"
+                      disabled={status === "submitting"}
+                      icon={status === "submitting" ? undefined : <ArrowRight className="size-4" />}
+                    >
+                      {status === "submitting" ? "Sending…" : "Send message"}
+                    </MagneticButton>
+                  </div>
+                </form>
+              )}
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -331,7 +310,7 @@ function FloatingField({
     "aria-invalid": Boolean(error),
     "aria-describedby": error ? `${id}-error` : undefined,
     className: cn(
-      "peer w-full rounded-2xl border bg-[var(--surface)] px-4 pt-6 pb-2 text-sm outline-none transition-all duration-300 placeholder:text-transparent",
+      "peer w-full rounded-2xl border bg-[var(--surface)] px-4 pt-6 pb-2 text-sm outline-none transition-all duration-200 placeholder:text-transparent",
       error
         ? "border-rose-400/60 focus:border-rose-400"
         : focused
@@ -353,7 +332,7 @@ function FloatingField({
         <label
           htmlFor={id}
           className={cn(
-            "text-muted pointer-events-none absolute left-4 transition-all duration-300",
+            "text-muted pointer-events-none absolute left-4 transition-all duration-200",
             floating ? "top-2 text-[0.62rem] font-medium tracking-[0.14em] uppercase" : "top-1/2 -translate-y-1/2 text-sm",
             focused && !error && "text-brand",
             multiline && !floating && "top-6 translate-y-0",
@@ -364,23 +343,15 @@ function FloatingField({
 
         <span
           aria-hidden
-          className="gradient-brand pointer-events-none absolute inset-x-4 bottom-0 h-px origin-left scale-x-0 transition-transform duration-400 peer-focus:scale-x-100"
+          className="gradient-brand pointer-events-none absolute inset-x-4 bottom-0 h-px origin-left scale-x-0 transition-transform duration-300 peer-focus:scale-x-100"
         />
       </div>
 
-      <AnimatePresence>
-        {error && (
-          <motion.span
-            id={`${id}-error`}
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            className="text-xs text-rose-400"
-          >
-            {error}
-          </motion.span>
-        )}
-      </AnimatePresence>
+      {error && (
+        <span id={`${id}-error`} className="text-xs text-rose-400">
+          {error}
+        </span>
+      )}
     </div>
   );
 }
@@ -409,17 +380,10 @@ function ChipGroup({
               aria-pressed={isActive}
               onClick={() => onChange(option)}
               className={cn(
-                "relative cursor-pointer rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-300",
-                isActive ? "text-white" : "text-muted glass hover:text-fg",
+                "relative cursor-pointer rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-200",
+                isActive ? "gradient-brand text-white" : "text-muted glass hover:text-fg",
               )}
             >
-              {isActive && (
-                <motion.span
-                  layoutId={`chip-${legend}`}
-                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                  className="gradient-brand absolute inset-0 rounded-full"
-                />
-              )}
               <span className="relative z-10">{option}</span>
             </button>
           );
@@ -429,93 +393,13 @@ function ChipGroup({
   );
 }
 
-const CONFETTI_COLORS = ["#5b8cff", "#a855f7", "#22d3ee", "#f0abfc", "#34d399"];
-
-/**
- * Deterministic pseudo-random in [0, 1).
- * `Math.random()` during render is impure (and would desync the server/client
- * markup), so confetti geometry is derived from a pure hash of the particle index.
- */
-function noise(seed: number) {
-  const value = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
-  return value - Math.floor(value);
-}
-
-/** Checkmark draw + confetti burst shown after a successful submission. */
+/** Shown after a successful submission. */
 function SuccessPanel({ onReset }: { onReset: () => void }) {
-  const pieces = useMemo(
-    () =>
-      Array.from({ length: 30 }, (_, index) => {
-        const spread = noise(index + 1);
-        const lift = noise(index * 3.3 + 7.7);
-        const spin = noise(index * 9.1 + 2.3);
-        const timing = noise(index * 5.7 + 11.1);
-        return {
-          id: index,
-          x: (spread - 0.5) * 360,
-          y: -80 - lift * 200,
-          rotate: (spin - 0.5) * 520,
-          delay: timing * 0.3,
-          duration: 1.3 + spread * 1.2,
-          size: 5 + lift * 7,
-          color: CONFETTI_COLORS[index % CONFETTI_COLORS.length],
-        };
-      }),
-    [],
-  );
-
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.98 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="relative flex min-h-[26rem] flex-col items-center justify-center gap-6 text-center"
-    >
-      {/* confetti */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-24 flex justify-center">
-        {pieces.map((piece) => (
-          <motion.span
-            key={piece.id}
-            initial={{ opacity: 0, x: 0, y: 0, rotate: 0, scale: 0.6 }}
-            animate={{ opacity: [0, 1, 1, 0], x: piece.x, y: piece.y, rotate: piece.rotate, scale: 1 }}
-            transition={{ duration: piece.duration, delay: piece.delay, ease: "easeOut" }}
-            style={{
-              width: piece.size,
-              height: piece.size * 1.6,
-              background: piece.color,
-              borderRadius: 2,
-            }}
-            className="absolute"
-          />
-        ))}
-      </div>
-
-      <motion.svg viewBox="0 0 72 72" className="relative size-20" aria-hidden>
-        <motion.circle
-          cx="36"
-          cy="36"
-          r="32"
-          fill="none"
-          stroke="var(--brand)"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        />
-        <motion.path
-          d="M22 37.5 L31.5 47 L51 26"
-          fill="none"
-          stroke="var(--brand-3)"
-          strokeWidth="4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 0.5, delay: 0.55, ease: "easeOut" }}
-        />
-      </motion.svg>
+    <div className="animate-pop relative flex min-h-[26rem] flex-col items-center justify-center gap-6 text-center">
+      <span className="from-brand/25 to-brand-3/25 text-brand grid size-20 place-items-center rounded-full bg-gradient-to-br">
+        <Check className="size-9" strokeWidth={2.5} />
+      </span>
 
       <div className="flex flex-col gap-3">
         <h3 className="text-2xl font-semibold">Message received — thank you.</h3>
@@ -539,6 +423,6 @@ function SuccessPanel({ onReset }: { onReset: () => void }) {
       >
         Send another message
       </button>
-    </motion.div>
+    </div>
   );
 }

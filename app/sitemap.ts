@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: siteUrl,
-      lastModified: new Date("2026-11-17"), // change this only when the page content really changes
+      lastModified: new Date("2026-12-15"), // change this only when the page content really changes
     },
   ];
 }

@@ -1,5 +1,6 @@
 import { Contact } from "@/components/sections/contact";
 import { CtaBanner } from "@/components/sections/cta-banner";
+import { Faq } from "@/components/sections/faq";
 import { Hero } from "@/components/sections/hero";
 import { LogosMarquee } from "@/components/sections/logos-marquee";
 import { Portfolio } from "@/components/sections/portfolio";
@@ -16,6 +17,7 @@ export default function Home() {
       <Portfolio />
       <Process />
       <WhyChooseUs />
+      <Faq />
       <CtaBanner />
       <Contact />
     </>

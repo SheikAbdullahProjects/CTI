@@ -1,51 +1,64 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { ArrowUp } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useScrollApi } from "@/components/providers/smooth-scroll-provider";
 
-/** Floating action button that appears after the first viewport and rides Lenis back to the top. */
+/** Floating button that appears after the first viewport and scrolls back to the top. */
 export function BackToTop() {
   const scroll = useScrollApi();
   const [visible, setVisible] = useState(false);
-  const { scrollY, scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 160, damping: 26, restDelta: 0.001 });
+  const [progress, setProgress] = useState(0);
 
-  useMotionValueEvent(scrollY, "change", (latest) => setVisible(latest > 700));
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      setVisible(y > 700);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, y / max) : 0);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  if (!visible) return null;
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.button
-          type="button"
-          aria-label="Back to top"
-          initial={{ opacity: 0, scale: 0.7, y: 16 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.7, y: 16 }}
-          whileHover={{ y: -4 }}
-          onClick={() => scroll.backToTop()}
-          // z-30 keeps it above page content but *behind* the mobile sheet (z-40/50)
-          // and the case-study modal (z-70), so it never floats over an open overlay.
-          className="glass-strong hover:border-border-strong fixed right-5 bottom-5 z-30 grid size-12 cursor-pointer place-items-center rounded-full shadow-xl sm:right-8 sm:bottom-8"
-        >
-          <svg viewBox="0 0 44 44" className="absolute inset-0 size-full -rotate-90" aria-hidden>
-            <circle cx="22" cy="22" r="20" fill="none" stroke="var(--border)" strokeWidth="2" />
-            <motion.circle
-              cx="22"
-              cy="22"
-              r="20"
-              fill="none"
-              stroke="var(--brand)"
-              strokeWidth="2"
-              strokeLinecap="round"
-              pathLength={1}
-              style={{ pathLength: progress }}
-            />
-          </svg>
-          <ArrowUp className="text-fg relative size-4" />
-        </motion.button>
-      )}
-    </AnimatePresence>
+    <button
+      type="button"
+      aria-label="Back to top"
+      onClick={() => scroll.backToTop()}
+      // z-30 keeps it above page content but behind the mobile sheet (z-40/50)
+      // and the case-study modal (z-70).
+      className="glass-strong hover:border-border-strong animate-pop fixed right-5 bottom-5 z-30 grid size-12 cursor-pointer place-items-center rounded-full shadow-xl sm:right-8 sm:bottom-8"
+    >
+      <svg viewBox="0 0 44 44" className="absolute inset-0 size-full -rotate-90" aria-hidden>
+        <circle cx="22" cy="22" r="20" fill="none" stroke="var(--border)" strokeWidth="2" />
+        <circle
+          cx="22"
+          cy="22"
+          r="20"
+          fill="none"
+          stroke="var(--brand)"
+          strokeWidth="2"
+          strokeLinecap="round"
+          pathLength={1}
+          strokeDasharray={1}
+          strokeDashoffset={1 - progress}
+        />
+      </svg>
+      <ArrowUp className="text-fg relative size-4" />
+    </button>
   );
 }

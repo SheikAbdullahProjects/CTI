@@ -1,26 +1,23 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ArrowRight, Check, Receipt, ShoppingBag, Wrench, type LucideIcon } from "lucide-react";
+import { ArrowRight, Bot, Check, Globe, Megaphone, type LucideIcon } from "lucide-react";
 import { SectionHeading, StaggerGroup, StaggerItem } from "@/components/ui/reveal";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { services, type Service } from "@/lib/content";
 
 const icons: Record<Service["icon"], LucideIcon> = {
-  receipt: Receipt,
-  store: ShoppingBag,
-  support: Wrench,
+  web: Globe,
+  ads: Megaphone,
+  ai: Bot,
 };
 
 export function Services() {
   return (
     <section id="services" className="section-pad relative scroll-mt-24">
-      <div className="container-x flex flex-col gap-14">
+      <div className="container-x flex flex-col gap-12">
         <SectionHeading
           eyebrow="What we do"
-          title="Three things,"
-          highlight="done properly"
-          description="Most of our clients need one of these. If you are not sure which, tell us how your shop works and we will say honestly what will help."
+          title="Three services,"
+          highlight="one team"
+          description="Build your software, bring in customers with ads, and cut repeat work with automation. Start with one, or combine them."
         />
 
         <StaggerGroup className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -30,14 +27,11 @@ export function Services() {
               <StaggerItem key={service.id} as="div" className="h-full">
                 <SpotlightCard className="flex h-full flex-col gap-6 p-7">
                   <div className="flex items-start justify-between gap-4">
-                    <motion.span
-                      whileHover={{ rotate: -8, scale: 1.06 }}
-                      transition={{ type: "spring", stiffness: 320, damping: 16 }}
+                    <span
                       className={`relative grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${service.accent} shadow-[0_14px_40px_-18px_var(--brand)]`}
                     >
-                      <Icon className="size-6 text-white" strokeWidth={1.7} />
-                      <span className="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ boxShadow: "0 0 0 1px var(--border-strong)" }} />
-                    </motion.span>
+                      <Icon className="size-6 text-white" strokeWidth={1.8} />
+                    </span>
                     <span className="text-muted border-border/80 rounded-full border px-2.5 py-1 text-[0.65rem] font-medium tracking-[0.16em] uppercase">
                       {service.tagline}
                     </span>
@@ -67,9 +61,9 @@ export function Services() {
                     >
                       <span className="relative">
                         Ask about this
-                        <span className="bg-brand absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 transition-transform duration-400 group-hover/link:scale-x-100" />
+                        <span className="bg-brand absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 transition-transform duration-300 group-hover/link:scale-x-100" />
                       </span>
-                      <ArrowRight className="size-4 transition-transform duration-400 group-hover/link:translate-x-1" />
+                      <ArrowRight className="size-4 transition-transform duration-300 group-hover/link:translate-x-1" />
                     </a>
                   </div>
                 </SpotlightCard>

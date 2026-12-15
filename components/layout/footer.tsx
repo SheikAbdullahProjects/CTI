@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import { useScrollApi } from "@/components/providers/smooth-scroll-provider";
@@ -18,6 +17,7 @@ const columns = [
       { label: "Our work", href: "#work" },
       { label: "How it works", href: "#process" },
       { label: "Why us", href: "#why-us" },
+      { label: "Questions", href: "#faq" },
       { label: "Contact", href: "#contact" },
     ],
   },
@@ -36,8 +36,8 @@ export function Footer() {
           <div className="flex flex-col gap-6">
             <Logo />
             <p className="text-muted max-w-xs text-sm leading-relaxed">
-              Cloudive Tech Innovation builds billing, inventory and online store software for shops and small
-              businesses — with staff training and support after launch.
+              Cloudive Tech Innovation builds websites, apps and billing software, runs Google and Meta performance ad
+              campaigns, and sets up AI automation for growing businesses.
             </p>
 
             <div className="text-muted flex flex-col gap-1.5 text-sm">
@@ -51,21 +51,16 @@ export function Footer() {
             </div>
 
             <div className="flex items-center gap-2.5">
-              {socialLinks.map(({ label, href, Icon, external }, index) => (
-                <motion.a
+              {socialLinks.map(({ label, href, Icon, external }) => (
+                <a
                   key={label}
                   href={href}
                   {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
                   aria-label={label}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.06, duration: 0.45 }}
-                  whileHover={{ y: -4, scale: 1.08 }}
                   className="glass hover:border-border-strong hover:text-brand grid size-10 place-items-center rounded-xl transition-colors duration-300"
                 >
                   <Icon className="size-4" strokeWidth={1.8} />
-                </motion.a>
+                </a>
               ))}
             </div>
           </div>

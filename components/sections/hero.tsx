@@ -1,22 +1,19 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ArrowRight, Check, Play, Receipt } from "lucide-react";
+import { ArrowRight, Check, MessageSquare, Receipt } from "lucide-react";
 import { AuroraBackground } from "@/components/ui/aurora";
 import { MagneticButton } from "@/components/ui/buttons";
-import { SplitText } from "@/components/ui/text";
-import { siteFacts } from "@/lib/content";
+import { company, siteFacts } from "@/lib/content";
 
-// Counts come straight from the shipped work, so the hero can never claim
-// more than the case studies can back up.
+// Counts come straight from real work, so the hero can never claim more than
+// the page can back up.
 const HERO_STATS = [
   { value: String(siteFacts.projectCount), label: "projects delivered" },
-  { value: String(siteFacts.clientCount), label: "client businesses" },
+  { value: `${siteFacts.marketingClientCount}+`, label: "ad clients" },
   { value: String(siteFacts.serviceCount), label: "services" },
 ];
 
-const HERO_PROMISES = ["GST-ready bills", "Staff training included", "Support after launch"];
+const HERO_PROMISES = ["Fixed price before we start", "Progress updates every week", "Support after launch"];
 
+/** Above the fold: plain text rendered on the server, so it shows at once. */
 export function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden pt-28 pb-16 sm:pt-36 lg:pt-40 lg:pb-24">
@@ -25,13 +22,7 @@ export function Hero() {
 
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
         <div className="flex flex-col items-start gap-7">
-          {/* availability badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="glass inline-flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-2"
-          >
+          <span className="glass inline-flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-2">
             <span className="relative grid size-6 place-items-center">
               <span className="absolute size-2 rounded-full bg-emerald-400" />
               <span className="absolute size-2 animate-ping rounded-full bg-emerald-400/70" />
@@ -39,45 +30,32 @@ export function Hero() {
             <span className="text-muted text-xs font-medium tracking-wide sm:text-[0.8rem]">
               Open for new projects · Pudukkottai, Tamil Nadu & remote
             </span>
-          </motion.div>
+          </span>
 
-          <SplitText
-            as="h1"
-            text="Simple software for billing, stock and online selling."
-            highlight={["billing", "online"]}
-            className="text-[2.35rem] leading-[1.05] font-semibold sm:text-5xl lg:text-[3.6rem] lg:leading-[1.03]"
-          />
+          <h1 className="text-[2.35rem] leading-[1.05] font-semibold sm:text-5xl lg:text-[3.5rem] lg:leading-[1.03]">
+            Websites, apps and <span className="text-gradient">ads</span> that grow your business.
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="text-muted max-w-xl text-base leading-relaxed sm:text-lg"
-          >
-            We build billing, inventory and online store software for shops and small businesses — built
-            around how your shop already works, then taught to your staff and supported after launch.
-          </motion.p>
+          <p className="text-muted max-w-xl text-base leading-relaxed sm:text-lg">
+            We build websites, online stores and billing software. We run Google and Meta ad campaigns that bring
+            enquiries. And we set up AI automation to cut repeat work.
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-wrap items-center gap-3"
-          >
-            <MagneticButton href="#work" icon={<ArrowRight className="size-4" />}>
-              See our work
+          <div className="flex flex-wrap items-center gap-3">
+            <MagneticButton href="#contact" icon={<ArrowRight className="size-4" />}>
+              Get a free quote
             </MagneticButton>
-            <MagneticButton href="#contact" variant="outline" icon={<Play className="size-3.5" />}>
-              Talk to us
+            <MagneticButton
+              href={company.whatsappEnquiry}
+              target="_blank"
+              variant="outline"
+              icon={<MessageSquare className="size-4" />}
+            >
+              WhatsApp us
             </MagneticButton>
-          </motion.div>
+          </div>
 
-          <motion.ul
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.85 }}
-            className="border-border/70 flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-6"
-          >
+          <ul className="border-border/70 flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-6">
             {HERO_PROMISES.map((promise) => (
               <li key={promise} className="text-muted flex items-center gap-2 text-xs sm:text-sm">
                 <span className="grid size-5 place-items-center rounded-full bg-emerald-400/15 text-emerald-400">
@@ -86,50 +64,22 @@ export function Hero() {
                 {promise}
               </li>
             ))}
-          </motion.ul>
+          </ul>
 
           <dl className="grid w-full grid-cols-3 gap-4 pt-2">
-            {HERO_STATS.map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.95 + index * 0.1 }}
-                className="flex flex-col"
-              >
+            {HERO_STATS.map((stat) => (
+              <div key={stat.label} className="flex flex-col">
                 <dt className="text-fg text-xl font-semibold sm:text-2xl">{stat.value}</dt>
                 <dd className="text-muted text-[0.7rem] tracking-wide uppercase sm:text-xs">{stat.label}</dd>
-              </motion.div>
+              </div>
             ))}
           </dl>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto w-full max-w-md"
-        >
+        <div className="relative mx-auto w-full max-w-md">
           <CounterPreview />
-        </motion.div>
+        </div>
       </div>
-
-      {/* scroll cue */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6, duration: 1 }}
-        className="text-muted mt-14 hidden items-center justify-center gap-2 lg:flex"
-      >
-        <span className="text-[0.7rem] tracking-[0.28em] uppercase">Scroll to explore</span>
-        <span className="bg-border relative h-8 w-px overflow-hidden">
-          <motion.span
-            animate={{ y: ["-100%", "100%"] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            className="gradient-brand absolute inset-x-0 h-4"
-          />
-        </span>
-      </motion.div>
     </section>
   );
 }
@@ -154,7 +104,7 @@ function CounterPreview() {
             </div>
           </div>
           <span className="text-muted flex items-center gap-1.5 text-[0.65rem]">
-            <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
+            <span className="size-1.5 rounded-full bg-emerald-400" />
             Live
           </span>
         </div>

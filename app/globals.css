@@ -90,6 +90,37 @@
   --animate-gradient: gradient-pan 8s ease infinite;
 }
 
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes marquee {
   from {
     transform: translate3d(0, 0, 0);
@@ -170,6 +201,7 @@
 
   html {
     -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
     scrollbar-color: color-mix(in oklab, var(--fg) 22%, transparent) transparent;
   }
 
@@ -368,6 +400,18 @@
   text-wrap: balance;
 }
 
+.animate-rise {
+  animation: rise-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pop {
+  animation: pop-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade {
+  animation: fade-in 0.2s ease-out both;
+}
+
 /* Underline sweep for nav links */
 .nav-underline {
   position: relative;
@@ -416,24 +460,6 @@
   mask-composite: exclude;
   pointer-events: none;
   opacity: 0.75;
-}
-
-/* ── Lenis ───────────────────────────────────────────────────────────────── */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
 }
 
 /* ── Reduced motion ──────────────────────────────────────────────────────── */

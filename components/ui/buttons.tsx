@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import { useCallback, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useCallback, type MouseEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useScrollApi } from "@/components/providers/smooth-scroll-provider";
 
@@ -14,12 +13,9 @@ const variantClasses: Record<Variant, string> = {
   ghost: "text-fg hover:text-brand",
 };
 
-type Ripple = { id: number; x: number; y: number; size: number };
-
 /**
- * Button/anchor with two premium micro-interactions:
- *  - magnetic pointer tracking (the surface leans toward the cursor)
- *  - material-style ripple emitted from the click point
+ * Button / link with a light CSS hover lift and sheen sweep.
+ * In-page anchors scroll through the shared scroll helper.
  */
 export function MagneticButton({
   children,
@@ -27,7 +23,6 @@ export function MagneticButton({
   onClick,
   className,
   variant = "primary",
-  strength = 0.32,
   icon,
   ariaLabel,
   target,
@@ -40,7 +35,7 @@ export function MagneticButton({
   onClick?: () => void;
   className?: string;
   variant?: Variant;
-  /** 0 disables magnetism, 0.5 is a strong pull. */
+  /** Kept for call-site compatibility; motion is CSS-only now. */
   strength?: number;
   icon?: ReactNode;
   ariaLabel?: string;
@@ -49,104 +44,65 @@ export function MagneticButton({
   type?: "button" | "submit";
   disabled?: boolean;
 }) {
-  const ref = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
-  const [ripples, setRipples] = useState<Ripple[]>([]);
-  const reduced = useReducedMotion();
   const scroll = useScrollApi();
 
-  /** In-page anchors keep native hash semantics but scroll through Lenis. */
   const handleAnchor = useCallback(
-    (href?: string) => {
-      if (!href?.startsWith("#")) return false;
-      if (!document.querySelector(href)) return false;
-      scroll.scrollToHash(href);
+    (link?: string) => {
+      if (!link?.startsWith("#")) return false;
+      if (!document.querySelector(link)) return false;
+      scroll.scrollToHash(link);
       return true;
     },
     [scroll],
   );
 
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 220, damping: 16, mass: 0.4 });
-  const springY = useSpring(y, { stiffness: 220, damping: 16, mass: 0.4 });
-
-  const handleMove = useCallback(
-    (event: MouseEvent<HTMLElement>) => {
-      if (reduced || strength === 0 || !ref.current) return;
-      const rect = ref.current.getBoundingClientRect();
-      x.set((event.clientX - (rect.left + rect.width / 2)) * strength);
-      y.set((event.clientY - (rect.top + rect.height / 2)) * strength * 1.2);
-    },
-    [reduced, strength, x, y],
+  const classes = cn(
+    "group relative inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-300 select-none active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:text-[0.95rem]",
+    variantClasses[variant],
+    className,
   );
 
-  const reset = useCallback(() => {
-    x.set(0);
-    y.set(0);
-  }, [x, y]);
-
-  const emitRipple = useCallback((event: MouseEvent<HTMLElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height) * 2.1;
-    const id = Date.now() + Math.random();
-    setRipples((prev) => [
-      ...prev.slice(-3),
-      { id, x: event.clientX - rect.left - size / 2, y: event.clientY - rect.top - size / 2, size },
-    ]);
-  }, []);
-
-  const Tag = href ? motion.a : motion.button;
-
-  return (
-    <Tag
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      ref={ref as any}
-      href={href}
-      type={href ? undefined : type}
-      disabled={disabled}
-      target={target}
-      rel={target === "_blank" ? "noreferrer noopener" : undefined}
-      download={download}
-      aria-label={ariaLabel}
-      onClick={(event: MouseEvent<HTMLElement>) => {
-        emitRipple(event);
-        if (handleAnchor(href)) event.preventDefault();
-        onClick?.();
-      }}
-      onMouseMove={handleMove}
-      onMouseLeave={reset}
-      style={{ x: springX, y: springY }}
-      whileHover={{ scale: reduced ? 1 : 1.035 }}
-      whileTap={{ scale: 0.97 }}
-      className={cn(
-        "group relative inline-flex cursor-pointer select-none items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3.5 text-sm font-semibold transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60 sm:text-[0.95rem]",
-        variantClasses[variant],
-        className,
-      )}
-    >
+  const inner = (
+    <>
       <span className="relative z-10 flex items-center gap-2">
         {children}
         {icon}
       </span>
+      <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+    </>
+  );
 
-      {/* sheen sweep on hover */}
-      <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-[900ms] group-hover:translate-x-full" />
+  if (href) {
+    return (
+      <a
+        href={href}
+        target={target}
+        rel={target === "_blank" ? "noreferrer noopener" : undefined}
+        download={download}
+        aria-label={ariaLabel}
+        onClick={(event: MouseEvent<HTMLAnchorElement>) => {
+          if (handleAnchor(href)) event.preventDefault();
+          onClick?.();
+        }}
+        className={classes}
+      >
+        {inner}
+      </a>
+    );
+  }
 
-      {/* click ripples */}
-      {ripples.map((ripple) => (
-        <motion.span
-          key={ripple.id}
-          initial={{ opacity: 0.45, scale: 0 }}
-          animate={{ opacity: 0, scale: 1 }}
-          transition={{ duration: 0.75, ease: "easeOut" }}
-          onAnimationComplete={() => setRipples((prev) => prev.filter((r) => r.id !== ripple.id))}
-          style={{ left: ripple.x, top: ripple.y, width: ripple.size, height: ripple.size }}
-          className="pointer-events-none absolute rounded-full bg-white/40"
-        />
-      ))}
-    </Tag>
+  return (
+    <button
+      type={type}
+      disabled={disabled}
+      aria-label={ariaLabel}
+      onClick={onClick}
+      className={classes}
+    >
+      {inner}
+    </button>
   );
 }
 
-/** Convenience alias — same component, used where the ripple is the hero interaction. */
+/** Convenience alias kept for older imports. */
 export const RippleButton = MagneticButton;

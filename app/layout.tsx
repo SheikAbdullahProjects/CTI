@@ -4,10 +4,9 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import { BackToTop } from "@/components/layout/back-to-top";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
-import { MotionProvider } from "@/components/providers/motion-provider";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import { company } from "@/lib/content";
+import { company, faqs, services } from "@/lib/content";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,27 +23,38 @@ const display = Space_Grotesk({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.cloudivetechinnovation.in";
 const siteName = "Cloudive Tech Innovation";
+const title = `${siteName} — Web & app development, Google & Meta ads, AI automation`;
 const description =
-  "Cloudive Tech Innovation builds billing, inventory and online store software for shops and small businesses in Tamil Nadu — with staff training and support after launch.";
+  "Cloudive Tech Innovation builds websites, apps, billing and booking software, runs Google and Meta (Facebook & Instagram) performance ad campaigns, and sets up AI automation for growing businesses in Tamil Nadu, India.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} — Billing & inventory software for small businesses`,
+    default: title,
     template: `%s | ${siteName}`,
   },
   description,
   applicationName: siteName,
   category: "technology",
   keywords: [
+    "web development company",
+    "app development",
+    "website development Tamil Nadu",
     "billing software",
     "GST billing software",
     "inventory management software",
-    "shop billing software",
+    "spa booking software",
+    "appointment booking software",
     "online store development",
-    "job card software",
-    "Tamil Nadu",
+    "social media marketing",
+    "performance marketing",
+    "Google Ads agency",
+    "Meta ads agency",
+    "Facebook ads",
+    "Instagram ads",
+    "AI automation",
     "Pudukkottai",
+    "Tamil Nadu",
     "Cloudive Tech Innovation",
   ],
   authors: [{ name: siteName, url: siteUrl }],
@@ -55,13 +65,13 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName,
-    title: `${siteName} — Billing & inventory software for small businesses`,
+    title,
     description,
     locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteName} — Billing & inventory software for small businesses`,
+    title,
     description,
     creator: "@cloudive",
   },
@@ -75,8 +85,6 @@ export const metadata: Metadata = {
     google: "itloQ9Z-qjmXwgtsEsJ2ZCMFrg-HnutlYvhPZoC-QAo",
   },
 };
-
-
 
 export const viewport: Viewport = {
   themeColor: [
@@ -97,10 +105,9 @@ const structuredData = {
       name: siteName,
       url: siteUrl,
       logo: `${siteUrl}/brand/cloudive-icon-512.png`,
-      slogan: "Billing, inventory and online store software for small businesses.",
+      slogan: "Websites, apps, ads and AI automation for growing businesses.",
       email: company.email,
       telephone: company.phoneRaw,
-      /** Public profiles — keeps the knowledge panel's "social profiles" in sync. */
       sameAs: company.profiles.map((profile) => profile.href),
       address: {
         "@type": "PostalAddress",
@@ -129,33 +136,14 @@ const structuredData = {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Cloudive services",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Billing & inventory software",
-              description:
-                "GST invoices, quotations, item and stock management, part payments and reports.",
-            },
+        itemListElement: services.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service.title,
+            description: service.description,
           },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Websites & online stores",
-              description: "Business websites and online stores with cart, checkout and a simple admin.",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Staff & job tracking",
-              description: "Job cards, technician assignment, staff logins and attendance.",
-            },
-          },
-        ],
+        })),
       },
     },
     {
@@ -166,6 +154,15 @@ const structuredData = {
       description,
       publisher: { "@id": `${siteUrl}/#organization` },
       inLanguage: "en-IN",
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${siteUrl}/#faq`,
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
     },
   ],
 };
@@ -196,14 +193,12 @@ gtag('js', new Date());`}
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         <ThemeProvider>
-          <MotionProvider>
-            <SmoothScrollProvider>
-              <Navbar />
-              <main className="flex-1">{children}</main>
-              <Footer />
-              <BackToTop />
-            </SmoothScrollProvider>
-          </MotionProvider>
+          <SmoothScrollProvider>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <BackToTop />
+          </SmoothScrollProvider>
         </ThemeProvider>
       </body>
     </html>
